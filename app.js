@@ -354,14 +354,22 @@
     chk("4-eng gradient ≥ required", isOff(g("B416")) ? null : g("B416") >= +inputs.C33);
     const vtoG = addG(vto), vref = g("B249");
     chk("Refusal ≥ take-off speed (else acceleration check time required)", isOff(vref) || isOff(vtoG) ? null : vref >= vtoG, isOff(vref) || isOff(vtoG) ? "" : `${Math.round(vref)} vs ${Math.round(vtoG)} KIAS`);
-    chk("Rotation ≥ Vmcg", isOff(vr) || isOff(g("B153")) ? null : vr >= g("B153"));
+    // Part 3 decision criteria: Vrot below Vmcg is allowed (normal at light weight); it only
+    // means a stop is required if an engine fails below Vmcg. Shown as a note, never NO-GO.
+    {
+      const vmcg = g("B153"), vrG = addG(vr);
+      if (isOff(vrG) || isOff(vmcg)) chk("Rotation vs Vmcg", null);
+      else if (vrG >= vmcg) chk("Rotation ≥ Vmcg", true, `${Math.round(vrG)} vs ${Math.ceil(vmcg - 1e-9)} KIAS`);
+      else C.push({ name: "Rotation below Vmcg: take-off authorized", ok: "info",
+        detail: `Vr ${Math.round(vrG)} < Vmcg ${Math.ceil(vmcg - 1e-9)} KIAS. If an engine fails below Vmcg, stop (Part 3). The unbalanced CFL (Fig 3-34) already accounts for this.` });
+    }
     chk("Refusal ≥ Vmcg", isOff(vref) || isOff(g("B153")) ? null : vref >= g("B153"), "Part 3 decision criteria: if Vmcg > refusal, reduce weight, max effort or NWS data");
     const xw = g("B460"), xl = g("B461");
     chk("Crosswind ≤ max recommended (take-off, Fig 3-12)", isOff(xw) || isOff(cross) ? null : cross <= xw, isOff(xw) ? "" : `${Math.round(cross)} vs ${Math.round(xw)} kt`);
     chk("Crosswind ≤ max recommended (landing, Fig 9-2)", isOff(xl) || isOff(cross) ? null : cross <= xl, isOff(xl) ? "" : `${Math.round(cross)} vs ${Math.round(xl)} kt`);
     chk("Landing distance 100 % ≤ runway available", isOff(g("B501")) ? null : g("B501") <= runway);
     document.getElementById("checks").innerHTML = "<h2>Go / no-go checks</h2>" + C.map((c) =>
-      `<div class="chk ${c.ok === null ? "na" : c.ok ? "go" : "nogo"}"><span class="st">${c.ok === null ? "CHECK" : c.ok ? "GO" : "NO-GO"}</span><span>${esc(c.name)}${c.detail ? `<small>${esc(c.detail)}</small>` : ""}</span></div>`).join("");
+      `<div class="chk ${c.ok === "info" ? "info" : c.ok === null ? "na" : c.ok ? "go" : "nogo"}"><span class="st">${c.ok === "info" ? "NOTE" : c.ok === null ? "CHECK" : c.ok ? "GO" : "NO-GO"}</span><span>${esc(c.name)}${c.detail ? `<small>${esc(c.detail)}</small>` : ""}</span></div>`).join("");
   }
 
   // ---------- figure tips ----------
