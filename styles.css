@@ -55,24 +55,28 @@ button.ghost { background: transparent; color: var(--ink); border: 1px solid var
 /* the TOLD card itself: always paper-like (white), like the printed form */
 .told { background: var(--card-bg); color: var(--card-ink); border: 2px solid var(--line); font-family: Arial, Helvetica, sans-serif; }
 .told .title { text-align: center; font-weight: 800; font-size: 17px; padding: 6px 4px; border-bottom: 1.5px solid var(--line); }
-.told .g6 { display: grid; grid-template-columns: repeat(6, 1fr); }
-.told .g4 { display: grid; grid-template-columns: repeat(4, 1fr); }
-.told .c { position: relative; min-height: 58px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3px 5px 4px; display: flex; flex-direction: column; cursor: default; }
+/* ruled grid: the grid background shows through 1.5px gaps as the separator lines,
+   so every box is outlined whatever its column span */
+.told .g6, .told .g4 { display: grid; gap: 1.5px; background: var(--line); border-bottom: 1.5px solid var(--line); }
+.told .g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.told .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.told .c { position: relative; min-height: 64px; background: var(--card-bg); padding: 4px 6px 6px; display: flex; flex-direction: column; cursor: default; }
 .told .c[data-fig] { cursor: help; }
 .told .c.s2 { grid-column: span 2; } .told .c.s3 { grid-column: span 3; } .told .c.s4 { grid-column: span 4; }
-.told .g6 > .c:nth-child(6n), .told .g4 > .c:last-child { border-right: 0; }
 .told .lab { font-size: 10.5px; text-transform: uppercase; color: #222; letter-spacing: .01em; }
 .told .val { margin-top: auto; text-align: center; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: #000; line-height: 1.1; padding-top: 2px; }
 .told .val small { font-size: 11px; font-weight: 600; color: #333; }
 .told .sub { display: block; text-align: center; font-size: 11px; font-weight: 600; color: #444; }
 .told .pct { font-size: 12px; font-weight: 600; color: #333; }
-.told .c.h { min-height: 0; justify-content: center; align-items: center; background: var(--card-head); font-weight: 700; font-size: 12px; text-align: center; padding: 6px 4px; }
+.told .c.h { min-height: 40px; justify-content: center; align-items: center; background: var(--card-head); font-weight: 700; font-size: 12px; text-align: center; padding: 8px 4px; }
 .told .c.h small { font-size: 10px; font-weight: 700; color: #0b5cad; text-transform: uppercase; }
 .told .c.planned { background: #eef6ff; }
-.told .c.gov .val { text-decoration: underline 3px #0b5cad; text-underline-offset: 4px; }
+.told .c.gov .val { text-decoration: underline 3px #000; text-underline-offset: 4px; }
 .told .offc { color: #b3261e; font-size: 13px; }
 .told .warnv { color: #b3261e; }
-.told .ldghead { text-align: center; font-weight: 800; font-size: 14px; padding: 8px 4px; border-bottom: 1px solid var(--line); border-top: 1.5px solid var(--line); }
+.told .ldghead { text-align: center; font-weight: 800; font-size: clamp(10px, 2.3vw, 15px); white-space: nowrap; padding: 10px 4px; border-bottom: 1.5px solid var(--line); }
+@media (min-width: 981px) { .told .ldghead { font-size: 14px; } }
+@media (max-width: 420px) { .told .ldghead { white-space: normal; } }
 .told .box { display: inline-block; width: 22px; border-bottom: 1.5px solid #111; text-align: center; font-weight: 900; margin-left: 8px; }
 .told .foot { text-align: right; font-size: 11px; padding: 3px 6px; color: #333; }
 .told sub { font-size: .75em; }
@@ -91,7 +95,7 @@ button.ghost { background: transparent; color: var(--ink); border: 1px solid var
   .page { padding: 12px 10px 96px; }
   .told .val { font-size: 16px; }
   .told .lab { font-size: 8.5px; }
-  .told .c { min-height: 50px; padding: 2px 3px; }
+  .told .c { min-height: 54px; padding: 3px 4px 4px; }
   .told .title { font-size: 13px; }
   .told .ldghead { font-size: 11px; }
   .brand { font-size: 14px; }
