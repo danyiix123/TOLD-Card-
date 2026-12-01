@@ -62,7 +62,7 @@ button.ghost { background: transparent; color: var(--ink); border: 1px solid var
 .told .c.s2 { grid-column: span 2; } .told .c.s3 { grid-column: span 3; } .told .c.s4 { grid-column: span 4; }
 .told .g6 > .c:nth-child(6n), .told .g4 > .c:last-child { border-right: 0; }
 .told .lab { font-size: 10.5px; text-transform: uppercase; color: #222; letter-spacing: .01em; }
-.told .val { margin-top: auto; text-align: center; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: #0a2a6b; line-height: 1.1; padding-top: 2px; }
+.told .val { margin-top: auto; text-align: center; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: #000; line-height: 1.1; padding-top: 2px; }
 .told .val small { font-size: 11px; font-weight: 600; color: #333; }
 .told .sub { display: block; text-align: center; font-size: 11px; font-weight: 600; color: #444; }
 .told .pct { font-size: 12px; font-weight: 600; color: #333; }
