@@ -1,5 +1,5 @@
 // Build the GitHub Pages site: an unlock page + payload.bin (the whole offline app,
-// gzip-compressed and encrypted with AES-256-GCM, key = PBKDF2-SHA256(passphrase, salt, 600k)).
+// encrypted with AES-256-GCM, key = PBKDF2-SHA256(passphrase, salt, 600k)).
 // Only ciphertext is published; the passphrase is never written anywhere.
 //
 //   python tools/build_single.py                 (first: builds dist/C130-TOLD.html)
@@ -13,7 +13,6 @@ import { webcrypto as crypto } from "node:crypto";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -63,8 +62,10 @@ async function main() {
   const salt = kept ? new Uint8Array(fs.readFileSync(old).subarray(0, 16)) : crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
 
+  // Stored uncompressed: decompressing in the browser needs DecompressionStream, which
+  // older iPads/iPhones (before iOS 16.4) lack. Ciphertext would not compress anyway.
   const html = fs.readFileSync(appFile);
-  const gz = zlib.gzipSync(html, { level: 9 });
+  const gz = html;
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
   const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, gz));
@@ -86,7 +87,7 @@ async function main() {
     if (t.includes("TOLD_DATA") || t.includes("'DB 3-")) throw new Error("plain chart data found in " + f);
   }
   console.log(`site written to ${outDir}`);
-  console.log(`payload.bin ${(payload.length / 1e6).toFixed(2)} MB (app ${(html.length / 1e6).toFixed(1)} MB, gzip ${(gz.length / 1e6).toFixed(2)} MB), version ${version}, salt ${kept ? "kept (unlocked phones keep working)" : "new (everyone enters the passphrase again)"}`);
+  console.log(`payload.bin ${(payload.length / 1e6).toFixed(2)} MB (app ${(html.length / 1e6).toFixed(1)} MB), version ${version}, salt ${kept ? "kept (unlocked phones keep working)" : "new (everyone enters the passphrase again)"}`);
 }
 
 main().catch((e) => { console.error("ERROR:", e.message); process.exit(1); });

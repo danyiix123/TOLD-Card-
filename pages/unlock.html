@@ -41,31 +41,37 @@ button:disabled { opacity: .6; }
 </form>
 <script>
 // Unlock page. The app (with its chart data) is stored only as payload.bin:
-// salt(16) | iv(12) | AES-256-GCM( gzip(app html) ), key = PBKDF2-SHA256(passphrase, salt, 600k).
+// salt(16) | iv(12) | AES-256-GCM(app html), key = PBKDF2-SHA256(passphrase, salt, 600k).
 // The derived key (never the passphrase) is kept on this device so later opens need no typing.
 (() => {
   const KEY = "told-key";
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   const form = document.getElementById("unlock"), err = document.getElementById("err"), go = document.getElementById("go");
-  const b64 = (u8) => btoa(String.fromCharCode(...u8));
+  const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
   async function payload() {
     const r = await fetch("payload.bin", { cache: "no-cache" });
-    if (!r.ok) throw new Error("download");
+    if (!r.ok) throw new Error("download " + r.status);
     return new Uint8Array(await r.arrayBuffer());
   }
+  // throws only when the key is wrong (AES-GCM authentication fails)
   async function decrypt(key, buf) {
-    const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(16, 28) }, key, buf.slice(28));
-    const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
-    return await new Response(stream).text();
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(16, 28) }, key, buf.slice(28));
+    return new TextDecoder().decode(pt);
+  }
+  async function deriveKey(pass, salt) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
   }
   function show(html) { document.open(); document.write(html); document.close(); }
   function fail(msg) { form.hidden = false; err.textContent = msg; }
+  const why = (e) => (e && (e.name || "") + (e.message ? ": " + e.message : "")) || String(e);
 
   async function start() {
-    if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") {
-      fail("This browser is too old for the app. Update iOS / Android or the browser."); go.disabled = true; return;
+    if (!window.crypto || !crypto.subtle) {
+      fail("This browser can't decrypt the app (no Web Crypto). Open the link in Safari or Chrome, not inside another app."); go.disabled = true; return;
     }
     let buf;
     try { buf = await payload(); } catch (e) { fail("Couldn't load the app. Connect to the internet once and open it again."); go.disabled = true; return; }
@@ -80,18 +86,25 @@ button:disabled { opacity: .6; }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       err.textContent = ""; go.disabled = true; go.textContent = "Unlocking…";
-      try {
-        const pass = document.getElementById("pass").value.trim();
-        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-        const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: buf.slice(0, 16), iterations: 600000, hash: "SHA-256" },
-          base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
-        const html = await decrypt(key, buf);
-        try { localStorage.setItem(KEY, b64(new Uint8Array(await crypto.subtle.exportKey("raw", key)))); } catch (e2) {}
-        show(html);
-      } catch (e2) {
-        err.textContent = "That passphrase isn't right. Check it and try again.";
-        go.disabled = false; go.textContent = "Unlock";
+      const typed = document.getElementById("pass").value.trim();
+      // tablets often change the case of the first letter: try it as typed, then flipped
+      const flip = typed ? (typed[0] === typed[0].toUpperCase() ? typed[0].toLowerCase() : typed[0].toUpperCase()) + typed.slice(1) : typed;
+      const tries = flip !== typed ? [typed, flip] : [typed];
+      let key = null, html = null;
+      for (const p of tries) {
+        try { key = await deriveKey(p, buf.slice(0, 16)); html = await decrypt(key, buf); break; }
+        catch (e2) {
+          if (!(e2 && e2.name === "OperationError")) { fail("Couldn't unlock on this device (" + why(e2) + "). Tell the app owner this message."); go.disabled = false; go.textContent = "Unlock"; return; }
+          key = null;
+        }
       }
+      if (html === null) {
+        err.textContent = "That passphrase isn't right. It is case-sensitive: check capitals and digits.";
+        go.disabled = false; go.textContent = "Unlock"; return;
+      }
+      try { localStorage.setItem(KEY, b64(new Uint8Array(await crypto.subtle.exportKey("raw", key)))); } catch (e2) {}
+      try { show(html); }
+      catch (e2) { fail("The app was unlocked but failed to start (" + why(e2) + ")."); }
     });
   }
   start();

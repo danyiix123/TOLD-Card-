@@ -32,7 +32,7 @@ This writes `data/workbook.json` (used by the tests) and `data/workbook.js` (use
 
 ## Hosted app (GitHub Pages, passphrase-locked)
 
-The `docs/` folder is a small site: an unlock page plus `payload.bin`, the whole offline app compressed and encrypted with AES-256-GCM (key from the passphrase via PBKDF2-SHA256, 600,000 iterations). Only ciphertext is published; the chart data is never in the repo in readable form, and the passphrase is never stored anywhere in the repo.
+The `docs/` folder is a small site: an unlock page plus `payload.bin`, the whole offline app encrypted with AES-256-GCM (key from the passphrase via PBKDF2-SHA256, 600,000 iterations). Only ciphertext is published; the chart data is never in the repo in readable form, and the passphrase is never stored anywhere in the repo.
 
 - Open the site once online and enter the passphrase. The derived key (not the passphrase) stays on that device, so later opens skip the prompt.
 - **Install it:** iPhone Safari → Share → *Add to Home Screen*; Android Chrome → menu → *Install app*.
