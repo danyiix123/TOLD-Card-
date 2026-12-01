@@ -1,62 +1,57 @@
-"""Draw the app icons (pages/icon-180.png, -192, -512): a four-engine high-wing
-transport seen from above over the word TOLD. Requires Pillow.
+"""Build the app icons and the header emblems from the originals in img/src/.
+
+  img/src/unit21.png    21st Air Unit shield  -> app icon + top-left emblem
+  img/src/airforce.png  Air Force emblem      -> top-right emblem
+
+Writes pages/icon-180.png, icon-192.png, icon-512.png, icon-maskable-512.png
+and img/emblem-left.png, img/emblem-right.png. Requires Pillow.
   python tools/make_icons.py
 """
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-S = 1024  # draw large, then downsample
-BG_TOP, BG_BOT = (28, 40, 54), (12, 17, 23)
-PLANE = (226, 232, 238)
-ACCENT = (122, 178, 230)
+BG_TOP, BG_BOT = (28, 40, 54), (12, 17, 23)  # same dark blue as the app theme
 
 
-def font(size):
-    for name in ("arialbd.ttf", "seguisb.ttf", "DejaVuSans-Bold.ttf"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
-
-
-def draw():
-    im = Image.new("RGB", (S, S))
-    d = ImageDraw.Draw(im)
-    for y in range(S):  # vertical gradient
-        t = y / (S - 1)
-        d.line([(0, y), (S, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
-    cx, top = S // 2, 150
-    # fuselage
-    d.rounded_rectangle([cx - 38, top, cx + 38, top + 560], radius=38, fill=PLANE)
-    # straight high wing, slight taper
-    wy = top + 170
-    d.polygon([(cx - 400, wy + 10), (cx + 400, wy + 10), (cx + 400, wy + 62), (cx - 400, wy + 62)], fill=PLANE)
-    d.polygon([(cx - 60, wy - 6), (cx + 60, wy - 6), (cx + 60, wy + 90), (cx - 60, wy + 90)], fill=PLANE)
-    # four engine nacelles + propeller discs
-    for x in (-290, -150, 150, 290):
-        d.rounded_rectangle([cx + x - 20, wy - 52, cx + x + 20, wy + 92], radius=16, fill=PLANE)
-        d.line([(cx + x - 62, wy - 60), (cx + x + 62, wy - 60)], fill=ACCENT, width=10)
-    # tailplane and fin
-    ty = top + 480
-    d.polygon([(cx - 165, ty + 20), (cx + 165, ty + 20), (cx + 150, ty + 70), (cx - 150, ty + 70)], fill=PLANE)
-    d.rounded_rectangle([cx - 14, ty - 40, cx + 14, ty + 100], radius=12, fill=ACCENT)
-    # runway line + label
-    d.line([(160, 790), (S - 160, 790)], fill=ACCENT, width=8)
-    f = font(150)
-    w = d.textlength("TOLD", font=f)
-    d.text(((S - w) / 2, 810), "TOLD", font=f, fill=PLANE)
+def background(n):
+    im = Image.new("RGBA", (n, n))
+    for y in range(n):
+        t = y / (n - 1)
+        c = tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)) + (255,)
+        for x in range(n):
+            im.putpixel((x, y), c)
     return im
 
 
+def fit(src, box_w, box_h):
+    """Scale src (trimmed to its visible pixels) to fit inside box_w x box_h."""
+    src = src.crop(src.getchannel("A").getbbox())
+    s = min(box_w / src.width, box_h / src.height)
+    return src.resize((max(1, round(src.width * s)), max(1, round(src.height * s))), Image.LANCZOS)
+
+
+def icon(src, n, frac):
+    """Square icon: emblem centred, its height = frac of the tile."""
+    im = background(n)
+    e = fit(src, n * frac, n * frac)
+    im.alpha_composite(e, ((n - e.width) // 2, (n - e.height) // 2))
+    return im.convert("RGB")  # iOS shows transparency as black: keep the tile opaque
+
+
 def main():
-    big = draw()
-    out = os.path.join(ROOT, "pages")
+    unit = Image.open(os.path.join(ROOT, "img", "src", "unit21.png")).convert("RGBA")
+    force = Image.open(os.path.join(ROOT, "img", "src", "airforce.png")).convert("RGBA")
+    pages = os.path.join(ROOT, "pages")
     for n in (180, 192, 512):
-        big.resize((n, n), Image.LANCZOS).save(os.path.join(out, f"icon-{n}.png"), optimize=True)
-    print("icons written to", out)
+        icon(unit, n, 0.86).save(os.path.join(pages, f"icon-{n}.png"), optimize=True)
+    # maskable: Android may crop to a circle of 80 % diameter, so keep the shield well inside
+    icon(unit, 512, 0.62).save(os.path.join(pages, "icon-maskable-512.png"), optimize=True)
+    # header emblems: 2x of the 44 px display height, transparent background
+    for name, src in (("emblem-left.png", unit), ("emblem-right.png", force)):
+        fit(src, 200, 96).save(os.path.join(ROOT, "img", name), optimize=True)
+    print("icons -> pages/, emblems -> img/")
 
 
 if __name__ == "__main__":

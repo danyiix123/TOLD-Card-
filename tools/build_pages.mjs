@@ -76,7 +76,7 @@ async function main() {
   const pages = path.join(ROOT, "pages");
   fs.copyFileSync(path.join(pages, "unlock.html"), path.join(outDir, "index.html"));
   fs.copyFileSync(path.join(pages, "manifest.webmanifest"), path.join(outDir, "manifest.webmanifest"));
-  for (const f of ["icon-180.png", "icon-192.png", "icon-512.png"]) fs.copyFileSync(path.join(pages, f), path.join(outDir, f));
+  for (const f of ["icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]) fs.copyFileSync(path.join(pages, f), path.join(outDir, f));
   fs.writeFileSync(path.join(outDir, "sw.js"), fs.readFileSync(path.join(pages, "sw.js"), "utf8").replace("__VERSION__", version));
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 
