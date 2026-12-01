@@ -30,6 +30,26 @@ This writes `data/workbook.json` (used by the tests) and `data/workbook.js` (use
 - **Development:** serve the folder (e.g. `python -m http.server 8131`) and open `http://localhost:8131/`.
 - **Single offline file:** `python tools/build_single.py` writes `dist/C130-TOLD.html`, one file with everything inlined. Copy it to a phone and open it in a browser (Android Chrome works directly; on iPhone the Files preview does not run scripts).
 
+## Hosted app (GitHub Pages, passphrase-locked)
+
+The `docs/` folder is a small site: an unlock page plus `payload.bin`, the whole offline app compressed and encrypted with AES-256-GCM (key from the passphrase via PBKDF2-SHA256, 600,000 iterations). Only ciphertext is published; the chart data is never in the repo in readable form, and the passphrase is never stored anywhere in the repo.
+
+- Open the site once online and enter the passphrase. The derived key (not the passphrase) stays on that device, so later opens skip the prompt.
+- **Install it:** iPhone Safari → Share → *Add to Home Screen*; Android Chrome → menu → *Install app*.
+- **Offline:** a service worker keeps the last version. When online it always fetches the newest build.
+
+Build or update it:
+
+```
+python tools/export_workbook.py "<path>/C-130H_TOLD_Database.xlsx" data/workbook.json
+python tools/build_single.py
+node tools/build_pages.mjs          # asks for the passphrase (hidden); or set TOLD_PASSPHRASE
+```
+
+Then commit and push `docs/`. Updates keep the same salt, so phones that are already unlocked keep working. To change the passphrase use `node tools/build_pages.mjs --new-salt`; everyone then has to enter the new one. GitHub setup (once): *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
+
+Icons: `python tools/make_icons.py` (writes `pages/icon-*.png`).
+
 Inputs and the fleet configuration (Rosemount, EPCS, H+ pack, 60/90 KVA per tail) are kept in the browser's local storage.
 
 ## Tests

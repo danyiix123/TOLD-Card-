@@ -11,3 +11,4 @@ test/pycel_out.json
 __pycache__/
 *.pyc
 .DS_Store
+site-test/
