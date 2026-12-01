@@ -155,6 +155,24 @@ button.ghost { background: var(--panel); color: var(--accent); border: 1px solid
 .tr td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 12px; white-space: nowrap; }
 .tr tr.final td { color: var(--accent); font-weight: 700; }
 .sh-body .hint { margin: 12px 0 4px; }
+
+/* drawn chart path (the chart itself stays paper-white in both themes, like the manual) */
+.chart { margin: 8px 0 16px; }
+.chart figcaption { font-weight: 700; font-size: 13px; margin: 0 0 6px; }
+.chart-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: zoom-in; -webkit-overflow-scrolling: touch; }
+.chart-scroll svg { display: block; width: 100%; height: auto; }
+.chart-scroll.zoom { cursor: zoom-out; max-height: 70vh; }
+.chart-scroll.zoom svg { width: 230%; max-width: none; }
+.chart .path { fill: none; stroke: #e0201b; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.chart .arrowhead { fill: #e0201b; }
+.chart .dot { fill: #fff; stroke: #e0201b; stroke-width: 1.6; }
+.chart .lbl { font: 700 8.5px Arial, sans-serif; fill: #c4161c; paint-order: stroke; stroke: #fff; stroke-width: 2.6px; }
+.chart .lbl.small { font-size: 7.5px; }
+.chart .resbg { fill: #e0201b; }
+.chart .res { font: 700 9px Arial, sans-serif; fill: #fff; }
+.chart-words { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.alldetails { margin: 10px 0 4px; }
+.alldetails summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
 .offc { color: var(--nogo); }
 
 /* ===== Small screens ===== */

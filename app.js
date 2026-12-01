@@ -398,6 +398,82 @@
     return m ? "Fig " + m[1] : c.startsWith("axis:") ? "" : c;
   }
 
+  // ----- drawn chart path -----
+  // For each workbook table on the trace that has chart geometry (data/charts.js), draw the
+  // reading path on the manual's figure: enter the axis, cross each curve, read the result.
+  const CH = window.TOLD_CHARTS || { figures: {}, tables: {} };
+  const tableOf = (r) => { const c = D.values["C" + r]; const m = typeof c === "string" && /^(T[\w.-]+)\s/.exec(c); return m ? m[1] : null; };
+  const firstRef = (f, re) => { const m = re.exec(D.formulas[f] || ""); return m ? m[1] : null; };
+  const nfmt = (v, d) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString());
+
+  function chartSteps(rows) {
+    const byFig = new Map();
+    for (const r of rows) {
+      const t = tableOf(r); const g = t && CH.tables[t];
+      if (!g || !CH.figures[g.fig]) continue;
+      const inRow = firstRef("E" + r, /\(\$B\$(\d+)-/), colRow = firstRef("H" + r, /MATCH\(\$B\$(\d+),/);
+      const vin = inRow ? engine.get("B" + inRow) : null, vout = engine.get("B" + r);
+      const vcol = colRow ? engine.get("B" + colRow) : null;
+      if (!byFig.has(g.fig)) byFig.set(g.fig, []);
+      byFig.get(g.fig).push({ r, t, g, vin, vout, vcol, label: D.labels[r] });
+    }
+    return byFig;
+  }
+
+  function drawFigure(fid, steps) {
+    const F = CH.figures[fid];
+    const coord = (ax, v) => (ax === "page" ? v : F.axes[ax].a + F.axes[ax].b * v);
+    const ok = steps.every((s) => typeof s.vin === "number" && typeof s.vout === "number");
+    const [bx0, by0, bx1, by1] = F.box, W = bx1 - bx0, H = by1 - by0;
+    let svg = `<image href="${F.img}" x="${bx0}" y="${by0}" width="${W}" height="${H}"/>`;
+    const txt = (x, y, s, anchor, cls) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" class="${cls || "lbl"}">${esc(s)}</text>`;
+    const words = [];
+    if (ok) {
+      const pts = [], marks = [];
+      steps.forEach((s, i) => {
+        const g = s.g, P = F.panels[g.panel];
+        const cin = coord(g.in.axis, s.vin), cout = coord(g.out.axis, s.vout);
+        const pt = g.in.dir === "y" ? [cout, cin] : [cin, cout];
+        if (i === 0) {
+          const start = g.in.dir === "y" ? [g.enter === "right" ? P[2] : P[0], cin] : [cin, g.enter === "top" ? P[1] : P[3]];
+          pts.push(start);
+          const u = g.in.axis !== "page" ? F.axes[g.in.axis].unit : "";
+          const lab = nfmt(s.vin, 1) + " " + u;
+          svg += g.in.dir === "y" ? txt(start[0] + 4, start[1] - 4, lab) : txt(start[0] + 4, start[1] - 5, lab);
+          words.push("enter " + lab);
+        }
+        pts.push(pt);
+        let param = "";
+        if (s.vcol !== null && s.vcol !== undefined && s.vcol !== "") {
+          param = g.paramMap ? (g.paramMap[String(s.vcol)] || String(s.vcol)) : (g.param || "{v}").replace("{v1000}", nfmt(+s.vcol * 1000, 0)).replace("{v}", nfmt(+s.vcol, 2));
+        }
+        marks.push([pt, param]);
+        if (param) words.push(param);
+      });
+      const last = steps[steps.length - 1], g = last.g, P = F.panels[g.panel], lp = pts[pts.length - 1];
+      const end = g.out.dir === "y" ? [g.exit === "left" ? P[0] : P[2], lp[1]] : [lp[0], g.exit === "top" ? P[1] : P[3]];
+      pts.push(end);
+      const unit = g.out.axis !== "page" ? F.axes[g.out.axis].unit : "";
+      const res = nfmt(last.vout, 1) + " " + unit;
+      words.push("read " + res);
+      svg += `<polyline class="path" points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" marker-end="url(#arrow)"/>`;
+      for (const [p, param] of marks) {
+        svg += `<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`;
+        if (param) svg += txt(p[0] + 5, p[1] - 5, param, "start", "lbl small");
+      }
+      const right = g.exit !== "left";
+      svg += `<rect class="resbg" x="${(right ? end[0] - 74 : end[0] + 3).toFixed(1)}" y="${(end[1] - 19).toFixed(1)}" width="71" height="14" rx="3"/>` +
+        txt(right ? end[0] - 38.5 : end[0] + 38.5, end[1] - 8.6, res, "middle", "res");
+    }
+    return `<figure class="chart">
+      <figcaption>${esc(F.title)}</figcaption>
+      <div class="chart-scroll" title="Tap to enlarge"><svg viewBox="${bx0} ${by0} ${W} ${H}" role="img" aria-label="${esc(F.title)} with the reading path drawn">
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+        ${svg}</svg></div>
+      <div class="chart-words">${ok ? esc(words.join(" → ")) : '<span class="offc">Off chart: the inputs fall outside this figure.</span>'}</div>
+    </figure>`;
+  }
+
   function openTrace(el) {
     const src = (el.dataset.src || "").split(",").filter(Boolean);
     const title = el.querySelector(".lab").innerHTML;
@@ -418,13 +494,21 @@
         return !(typeof c === "string" && c.startsWith("axis:")); // page-coordinate transfers between chart panels
       });
       const inpRows = [...inp].sort((a, b) => +a.slice(1) - +b.slice(1)).filter((a) => inputLabel[a]);
+      const figs = chartSteps([...rows].sort((a, b) => a - b));
+      if (figs.size) {
+        body += `<h3>On the chart</h3>` + [...figs].map(([fid, st]) => drawFigure(fid, st)).join("");
+        if (src.includes("B34")) body += `<p class="hint">The card adds the gust increment (${fmtTrace(engine.get("B34"))} kt) to the charted speed.</p>`;
+        body += `<details class="alldetails"><summary>All inputs and calculation steps</summary>`;
+      } else {
+        body += `<p class="hint">Chart drawing for this value isn't available yet; the calculation steps are listed below.</p><details class="alldetails" open><summary>All inputs and calculation steps</summary>`;
+      }
       body += `<h3>Inputs used</h3><table class="tr">${inpRows.map((a) =>
         `<tr><td>${esc(inputLabel[a])}</td><td class="n">${inputs[a] === null || inputs[a] === undefined || inputs[a] === "" ? "<i>auto</i>" : esc(inputs[a])}</td></tr>`).join("")}</table>`;
       body += `<h3>Chart steps (${steps.length})</h3><table class="tr">${steps.map((r) => {
         const f = figOf(r);
         return `<tr${src.includes("B" + r) ? ' class="final"' : ""}><td>${esc(D.labels[r])}${f ? `<small>${esc(f)}</small>` : ""}</td><td class="n">${fmtTrace(engine.get("B" + r))}</td></tr>`;
       }).join("")}</table>`;
-      body += `<p class="hint">Values in page units (e.g. “x (transfer)”, “y at baseline”) are positions on the chart used to pass from one panel to the next, as when you follow a line with a ruler. Steps come from the Calc sheet of C-130H_TOLD_Database.xlsx.</p>`;
+      body += `<p class="hint">Values in page units (e.g. “x (transfer)”, “y at baseline”) are positions on the chart used to pass from one panel to the next, as when you follow a line with a ruler. Steps come from the Calc sheet of C-130H_TOLD_Database.xlsx.</p></details>`;
     } else {
       body = `<p class="hint">This box is an input or is not computed by the workbook.</p>`;
     }
@@ -439,6 +523,8 @@
   function closeTrace() { sheet.hidden = true; document.body.classList.remove("sheet-open"); }
   document.addEventListener("click", (ev) => {
     if (ev.target.closest(".sh-close") || ev.target === sheet) return closeTrace();
+    const cs = ev.target.closest(".chart-scroll");
+    if (cs) { cs.classList.toggle("zoom"); return; }
     const c = ev.target.closest(".told .c[data-fig], .told .c[data-src]");
     if (c) openTrace(c);
   });

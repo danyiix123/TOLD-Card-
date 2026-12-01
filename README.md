@@ -25,6 +25,14 @@ python tools/export_workbook.py "<path>/C-130H_TOLD_Database.xlsx" data/workbook
 
 This writes `data/workbook.json` (used by the tests) and `data/workbook.js` (used by the app). Requires Python 3 with `openpyxl`.
 
+The chart drawings ("how was this computed": the reading path drawn on the manual's figure) need the chart images and axis scales, also generated locally:
+
+```
+python tools/build_charts.py --pdf1 "<path>/Dash1 dash1-1-250.pdf" --pdf2 "<path>/Dash1 dash1-251-558.pdf"
+```
+
+It fits every axis from the tick labels printed on the page (and stops if a fit is off by more than 1.5 pt) and writes `data/charts.js`. Which figures are drawn is set in `tools/chart_spec.json`; values on other figures fall back to the list of calculation steps. Requires PyMuPDF and Pillow.
+
 ## Run
 
 - **Development:** serve the folder (e.g. `python -m http.server 8131`) and open `http://localhost:8131/`.
