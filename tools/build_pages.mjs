@@ -52,7 +52,10 @@ async function main() {
     if (pass !== again) throw new Error("passphrases do not match");
   }
   pass = pass.trim();
-  if (pass.length < 12) throw new Error("use a passphrase of at least 12 characters (several words is best)");
+  if (pass.length < 12) {
+    if (!args.includes("--allow-short")) throw new Error("use a passphrase of at least 12 characters (several words is best), or pass --allow-short to accept a weaker one");
+    console.warn("WARNING: short passphrase. payload.bin is public and can be attacked offline; a longer passphrase is much safer.");
+  }
 
   fs.mkdirSync(outDir, { recursive: true });
   const old = path.join(outDir, "payload.bin");

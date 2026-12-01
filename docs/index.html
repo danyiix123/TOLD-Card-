@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C-130H TOLD</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TOLD">
+<meta name="theme-color" content="#111418">
+<style>
+:root { --bg: #eef1f4; --card: #fff; --ink: #14181d; --muted: #5d6773; --line: #d5dbe1; --accent: #0b5cad; --on-accent: #fff; --bad: #b3261e; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111418; --card: #1a1f25; --ink: #e8ecf0; --muted: #9aa5b1; --line: #2c343d; --accent: #4a9be8; --on-accent: #06121f; --bad: #ff8a80; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+form { width: 100%; max-width: 360px; display: grid; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; }
+img { width: 88px; height: 88px; border-radius: 20px; justify-self: center; }
+h1 { margin: 0; text-align: center; font-size: 22px; }
+p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px 12px; font: inherit; color: inherit; }
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { min-height: 48px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .6; }
+.err { color: var(--bad); min-height: 1.4em; font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<form id="unlock" hidden>
+  <img src="icon-180.png" alt="">
+  <h1>C-130H TOLD</h1>
+  <p>Enter the passphrase to unlock the app on this device. You only need to do this once.</p>
+  <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passphrase" aria-label="Passphrase" required>
+  <button id="go" type="submit">Unlock</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<script>
+// Unlock page. The app (with its chart data) is stored only as payload.bin:
+// salt(16) | iv(12) | AES-256-GCM( gzip(app html) ), key = PBKDF2-SHA256(passphrase, salt, 600k).
+// The derived key (never the passphrase) is kept on this device so later opens need no typing.
+(() => {
+  const KEY = "told-key";
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const form = document.getElementById("unlock"), err = document.getElementById("err"), go = document.getElementById("go");
+  const b64 = (u8) => btoa(String.fromCharCode(...u8));
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function payload() {
+    const r = await fetch("payload.bin", { cache: "no-cache" });
+    if (!r.ok) throw new Error("download");
+    return new Uint8Array(await r.arrayBuffer());
+  }
+  async function decrypt(key, buf) {
+    const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(16, 28) }, key, buf.slice(28));
+    const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+  }
+  function show(html) { document.open(); document.write(html); document.close(); }
+  function fail(msg) { form.hidden = false; err.textContent = msg; }
+
+  async function start() {
+    if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") {
+      fail("This browser is too old for the app. Update iOS / Android or the browser."); go.disabled = true; return;
+    }
+    let buf;
+    try { buf = await payload(); } catch (e) { fail("Couldn't load the app. Connect to the internet once and open it again."); go.disabled = true; return; }
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved) {
+      try { return show(await decrypt(await crypto.subtle.importKey("raw", unb64(saved), "AES-GCM", false, ["decrypt"]), buf)); }
+      catch (e) { try { localStorage.removeItem(KEY); } catch (e2) {} }
+    }
+    form.hidden = false;
+    document.getElementById("pass").focus();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = ""; go.disabled = true; go.textContent = "Unlocking…";
+      try {
+        const pass = document.getElementById("pass").value.trim();
+        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: buf.slice(0, 16), iterations: 600000, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+        const html = await decrypt(key, buf);
+        try { localStorage.setItem(KEY, b64(new Uint8Array(await crypto.subtle.exportKey("raw", key)))); } catch (e2) {}
+        show(html);
+      } catch (e2) {
+        err.textContent = "That passphrase isn't right. Check it and try again.";
+        go.disabled = false; go.textContent = "Unlock";
+      }
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
