@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181c">
 <title>C-130H TOLD Card</title>
+<script>
+  // apply the saved day/night choice before first paint (no white flash at night)
+  try { var t = localStorage.getItem("told.theme"); if (t === "day" || t === "night") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,33 +16,43 @@
   <img class="emblem" src="img/emblem-left.png" alt="21st Air Unit">
   <div class="brand">C-130H TOLD</div>
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-page="inputs" role="tab">1 · Inputs</button>
-    <button class="tab" data-page="card" role="tab">2 · TOLD Card</button>
+    <button class="tab active" data-page="inputs" role="tab">Inputs</button>
+    <button class="tab" data-page="card" role="tab">TOLD Card</button>
   </nav>
+  <button type="button" id="btn-theme" class="themebtn" aria-label="Theme"></button>
   <img class="emblem" src="img/emblem-right.png" alt="Air Force">
 </header>
 
 <main id="page-inputs" class="page active">
   <form id="input-form" autocomplete="off" novalidate></form>
   <div class="actionbar">
-    <button type="button" id="btn-reset" class="ghost">Reset to defaults</button>
-    <button type="button" id="btn-compute" class="primary">Compute TOLD card →</button>
+    <button type="button" id="btn-reset" class="ghost">Reset</button>
+    <button type="button" id="btn-compute" class="primary">Compute TOLD card</button>
   </div>
 </main>
 
 <main id="page-card" class="page">
   <div id="banners"></div>
   <div class="card-tools">
-    <button type="button" class="ghost" data-goto="inputs">← Edit inputs</button>
+    <button type="button" class="ghost" data-goto="inputs">‹ Edit inputs</button>
     <button type="button" class="ghost" id="btn-print">Print card</button>
   </div>
   <section id="card-front" class="told" aria-label="TOLD card front side"></section>
   <section id="card-back" class="told" aria-label="TOLD card back side"></section>
   <section id="checks" class="checks" aria-label="Go / no-go checks"></section>
-  <p class="disclaimer">Planning aid only — computed from CSTO XX1C-130H-1-1 charts as digitized in C-130H_TOLD_Database.xlsx. Cross-check against the flight manual before operational use. Tap any box to see the figure it comes from.</p>
+  <p class="disclaimer">Planning aid only — computed from CSTO XX1C-130H-1-1 charts as digitized in C-130H_TOLD_Database.xlsx. Cross-check against the flight manual before operational use. Tap any value on the card to see how it was computed.</p>
 </main>
 
-<div id="tip" class="tip" hidden></div>
+<div id="trace" class="sheet" hidden role="dialog" aria-modal="true" aria-label="How this value was computed">
+  <div class="sh-panel">
+    <div class="sh-head">
+      <div><div class="sh-kicker">How was this computed?</div><div class="sh-title"></div><div class="sh-fig"></div></div>
+      <div class="sh-val"></div>
+      <button type="button" class="sh-close" aria-label="Close">✕</button>
+    </div>
+    <div class="sh-body"></div>
+  </div>
+</div>
 
 <script src="data/workbook.js"></script>
 <script src="engine.js"></script>

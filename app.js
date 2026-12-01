@@ -196,7 +196,7 @@
   function cell(label, value, opts) {
     opts = opts || {};
     const cls = ["c"]; if (opts.span) cls.push("s" + opts.span); if (opts.cls) cls.push(opts.cls);
-    return `<div class="${cls.join(" ")}"${opts.fig ? ` data-fig="${esc(opts.fig)}"` : ""}><span class="lab">${label}</span><span class="val">${value == null ? "" : value}</span>${opts.sub ? `<span class="sub">${opts.sub}</span>` : ""}</div>`;
+    return `<div class="${cls.join(" ")}"${opts.fig ? ` data-fig="${esc(opts.fig)}"` : ""}${opts.src ? ` data-src="${[].concat(opts.src).join(",")}"` : ""}><span class="lab">${label}</span><span class="val">${value == null ? "" : value}</span>${opts.sub ? `<span class="sub">${opts.sub}</span>` : ""}</div>`;
   }
   const head = (t, span, sub) => `<div class="c h s${span || 2}"><span>${t}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
 
@@ -228,49 +228,50 @@
 
     // ---------- front ----------
     const tq = (b) => `${fInt(b.tq)} <span class="pct">${eng} %</span>`;
-    const pblock = (b, key) => cell("TORQUE", tq(b), { span: 2, fig: "Fig 3-6", cls: key === planned ? "planned" : "" });
-    const titTof = (b, key) => cell("TIT", isOff(b.tit) ? fInt(b.tit) : Math.round(b.tit), { fig: "Fig 3-6 (TIT used)", cls: key === planned ? "planned" : "" }) +
-      cell("TOF", f2(b.tof), { fig: "Fig 3-8" + (inputs.C25 === "All off" ? " (all bleed off: −0.1)" : ""), cls: key === planned ? "planned" : "" });
-    const gr = (a, b, fig) => cell(a, b, { span: 2, fig });
+    const SRC = { rp: ["B52", "B56", "B70"], mil: ["B81", "B85", "B99"], max: ["B110", "B114", "B128"] };
+    const pblock = (b, key) => cell("TORQUE", tq(b), { span: 2, fig: "Fig 3-6", cls: key === planned ? "planned" : "", src: SRC[key][0] });
+    const titTof = (b, key) => cell("TIT", isOff(b.tit) ? fInt(b.tit) : Math.round(b.tit), { fig: "Fig 3-6 (TIT used)", cls: key === planned ? "planned" : "", src: SRC[key][1] }) +
+      cell("TOF", f2(b.tof), { fig: "Fig 3-8" + (inputs.C25 === "All off" ? " (all bleed off: −0.1)" : ""), cls: key === planned ? "planned" : "", src: SRC[key][2] });
+    const gr = (a, b, fig, src) => cell(a, b, { span: 2, fig, src });
     const pair = (x, y) => (isOff(x) && isOff(y) ? fInt(x) : `${fInt(x)} / ${fInt(y)}`);
     const governing = (x) => (!isOff(cfl) && !isOff(x) && Math.abs(x - cfl) < 0.5 ? "gov" : "");
 
     const front = `
       <div class="title">C-130 TAKEOFF AND LANDING DATA CARD</div>
       <div class="g6">
-        ${gr("PA", isOff(pa) ? fInt(pa) : fmtInt(pa) + " ft", "Standard atmosphere from elevation + altimeter (or override)")}
+        ${gr("PA", isOff(pa) ? fInt(pa) : fmtInt(pa) + " ft", "Standard atmosphere from elevation + altimeter (or override)", "B11")}
         ${gr("RWY HDG/LENGTH", `${pad3(inputs.C11)} / ${fmtInt(inputs.C12)}`)}
         ${gr("OPERATING WT", fmtInt(inputs.C20))}
-        ${gr("OAT/DEVIATION", `${oat} / ${isOff(dev) ? "—" : sign(dev)}`, "Deviation from standard day")}
+        ${gr("OAT/DEVIATION", `${oat} / ${isOff(dev) ? "—" : sign(dev)}`, "Deviation from standard day", "B15")}
         ${gr("RCR/RSC/SLOPE", `${inputs.C14} / ${inputs.C15} / ${sign(+inputs.C13 || 0, 1)}`)}
         ${gr("FUEL WT", fmtInt(inputs.C21))}
         ${gr("OBSTACLE HEIGHT", esc(extra.obsHeight))}
         ${gr("WIND DIRECTION/VELOCITY", `${pad3(inputs.C16)} / ${inputs.C17}${+inputs.C18 > 0 ? " G" + inputs.C18 : ""}`)}
         ${gr("CARGO WT", fmtInt(inputs.C22))}
         ${gr("OBSTACLE DISTANCE", esc(extra.obsDist))}
-        ${cell("COMP H/T", isOff(comp) ? "—" : (comp >= 0 ? "H " : "T ") + Math.round(Math.abs(comp)), { fig: "Runway component (steady wind; tailwind incl. gust is used in the charts)" })}
-        ${cell("CROSS", isOff(cross) ? "—" : Math.round(cross), { fig: "Crosswind (steady + gust), Fig 3-11" })}
-        ${gr("GROSS WT", `<span class="${num("B18") > 155000 ? "warnv" : ""}">${fmtInt(num("B18"))}</span>`)}
+        ${cell("COMP H/T", isOff(comp) ? "—" : (comp >= 0 ? "H " : "T ") + Math.round(Math.abs(comp)), { fig: "Runway component (steady wind; tailwind incl. gust is used in the charts)", src: ["B35", "B36"] })}
+        ${cell("CROSS", isOff(cross) ? "—" : Math.round(cross), { fig: "Crosswind (steady + gust), Fig 3-11", src: "B37" })}
+        ${gr("GROSS WT", `<span class="${num("B18") > 155000 ? "warnv" : ""}">${fmtInt(num("B18"))}</span>`, "Operating + fuel + cargo", "B18")}
         ${cell("GRADIENT: FT/NM/HEIGHT 3 ENG", `${inputs.C33 ?? ""} / ${inputs.C34 ?? ""}`, { span: 3, fig: "Required gradient / height (Inputs)" })}
         ${cell("GRADIENT: FT/NM/HEIGHT 4 ENG", `${inputs.C33 ?? ""} / ${inputs.C34 ?? ""}`, { span: 3, fig: "Required gradient / height (Inputs)" })}
         ${head("REDUCED POWER", 2, planned === "rp" ? "planned" : "")}${head("MIL/MAX CONTINUOUS POWER", 2, planned === "mil" ? "planned" : "")}${head("MAXIMUM POWER", 2, planned === "max" ? "planned" : "")}
         ${pblock(P.rp, "rp")}${pblock(P.mil, "mil")}${pblock(P.max, "max")}
         ${titTof(P.rp, "rp")}${titTof(P.mil, "mil")}${titTof(P.max, "max")}
-        ${cell("CFL BALANCED", fInt(cflB), { span: 2, fig: "Fig 3-33", cls: governing(cflB) })}
-        ${cell("CFL UNBALANCED", fInt(cflU), { span: 2, fig: "Fig 3-34 (" + (inputs.C29 === "Yes" ? "with" : "without") + " nosewheel steering)", cls: governing(cflU) })}
-        ${gr("MIN FIELD MAX EFFORT", fInt(g("B301")), "Fig 3-35")}
-        ${gr("4 ENG COF & FT/NM", `${show0(g("B412"), (x) => Math.round(x))} / ${show0(g("B416"), (x) => Math.round(x))}`, "COF Fig 3-44, gradient Fig 3-55 (max-effort gradient Fig 3-56: " + show0(g("B420"), (x) => Math.round(x)).replace(/<[^>]+>/g, "") + ")")}
-        ${gr("3 ENG COF & FT/NM", `${show0(g("B413"), (x) => Math.round(x))} / ${show0(g("B425"), (x) => Math.round(x))}`, "COF Fig 3-51, gradient Fig 3-58 (Mil/Max Cont TOF)")}
+        ${cell("CFL BALANCED", fInt(cflB), { span: 2, fig: "Fig 3-33", cls: governing(cflB), src: "B188" })}
+        ${cell("CFL UNBALANCED", fInt(cflU), { span: 2, fig: "Fig 3-34 (" + (inputs.C29 === "Yes" ? "with" : "without") + " nosewheel steering)", cls: governing(cflU), src: "B209" })}
+        ${gr("MIN FIELD MAX EFFORT", fInt(g("B301")), "Fig 3-35", "B301")}
+        ${gr("4 ENG COF & FT/NM", `${show0(g("B412"), (x) => Math.round(x))} / ${show0(g("B416"), (x) => Math.round(x))}`, "COF Fig 3-44, gradient Fig 3-55 (max-effort gradient Fig 3-56: " + show0(g("B420"), (x) => Math.round(x)).replace(/<[^>]+>/g, "") + ")", ["B412", "B416"])}
+        ${gr("3 ENG COF & FT/NM", `${show0(g("B413"), (x) => Math.round(x))} / ${show0(g("B425"), (x) => Math.round(x))}`, "COF Fig 3-51, gradient Fig 3-58 (Mil/Max Cont TOF)", ["B413", "B425"])}
         ${gr("MIN FLD V<sub>MCA</sub>/V<sub>TO</sub> CORRECTED", "", "Not computed by the workbook — enter by hand if a Vmca adjustment applies")}
-        ${gr("4 ENG GRD RUN/TOD", pair(g("B321"), g("B339")), "Fig 3-37")}
-        ${gr("3 ENG SERVICE CEILING", fInt(g("B452")), "Fig 5-144")}
-        ${gr("MAX EFFORT GRD RUN/<br>MAX EFFORT TOD", pair(g("B350"), g("B367")), "Fig 3-38")}
-        ${gr("MIN FIELD 3 ENG TAKE-OFF", fInt(g("B309")), "Fig 3-36 (for approved 3-engine take-off)")}
-        ${gr("2 ENG SERVICE CEILING", fInt(g("B457")), "Fig 5-144 (2-engine)")}
+        ${gr("4 ENG GRD RUN/TOD", pair(g("B321"), g("B339")), "Fig 3-37", ["B321", "B339"])}
+        ${gr("3 ENG SERVICE CEILING", fInt(g("B452")), "Fig 5-144", "B452")}
+        ${gr("MAX EFFORT GRD RUN/<br>MAX EFFORT TOD", pair(g("B350"), g("B367")), "Fig 3-38", ["B350", "B367"])}
+        ${gr("MIN FIELD 3 ENG TAKE-OFF", fInt(g("B309")), "Fig 3-36 (for approved 3-engine take-off)", "B309")}
+        ${gr("2 ENG SERVICE CEILING", fInt(g("B457")), "Fig 5-144 (2-engine)", "B457")}
         ${gr("MAX EFFORT GRD RUN/<br>MAX EFFORT TOD CORRECTED", "", "Not computed by the workbook — Vmca-adjusted distance, enter by hand if applicable")}
-        ${gr("SMOE", show0(g("B17"), (x) => x.toFixed(3)), "Fig 1-3 (ICAO standard atmosphere)")}
-        ${gr("ACCELERATION CHECK TIME", isOff(g("B409")) ? fInt(g("B409")) : `${g("B409").toFixed(1)} <small>SEC</small> &nbsp; ${engine.get("B392")} <small>KTS</small>`, "Fig 3-40" + (rosemount ? "B" : "A") + " (100 % wind)")}
-        ${gr("3 ENG GRD RUN/TOD", pair(g("B375"), g("B389")), "Fig 3-39")}
+        ${gr("SMOE", show0(g("B17"), (x) => x.toFixed(3)), "Fig 1-3 (ICAO standard atmosphere)", "B17")}
+        ${gr("ACCELERATION CHECK TIME", isOff(g("B409")) ? fInt(g("B409")) : `${g("B409").toFixed(1)} <small>SEC</small> &nbsp; ${engine.get("B392")} <small>KTS</small>`, "Fig 3-40" + (rosemount ? "B" : "A") + " (100 % wind)", ["B409", "B392"])}
+        ${gr("3 ENG GRD RUN/TOD", pair(g("B375"), g("B389")), "Fig 3-39", ["B375", "B389"])}
       </div>
       <div class="foot">C-130 TOLD CARD · Tail ${esc(inputs.C5)} · ${rosemount ? "Rosemount (B) charts" : "Standard (A) charts"}</div>`;
 
@@ -285,48 +286,48 @@
     const back = `
       <div class="title">C-130 TAKEOFF AND LANDING DATA CARD</div>
       <div class="g6">
-        ${gr("RP TIT", planned === "rp" && !isOff(P.rp.tit) ? Math.round(P.rp.tit) : "", "Reduced power TIT (blank unless reduced power is planned)")}
-        ${gr("TORQUE", `${fInt(P[planned].tq)} <span class="pct">${eng} %</span>`, "Planned take-off power: " + inputs.C27)}
-        ${gr("MAX TORQUE", `${fInt(P.max.tq)} <span class="pct">${eng} %</span>`, "Fig 3-6, maximum power")}
+        ${gr("RP TIT", planned === "rp" && !isOff(P.rp.tit) ? Math.round(P.rp.tit) : "", "Reduced power TIT (blank unless reduced power is planned)", "B56")}
+        ${gr("TORQUE", `${fInt(P[planned].tq)} <span class="pct">${eng} %</span>`, "Planned take-off power: " + inputs.C27, SRC[planned][0])}
+        ${gr("MAX TORQUE", `${fInt(P.max.tq)} <span class="pct">${eng} %</span>`, "Fig 3-6, maximum power", "B110")}
         ${head("MINIMUM CONTROL SPEEDS")}${head("NORMAL TAKEOFF SPEEDS")}${head("MAX EFFT TAKEOFF SPEEDS")}
-        ${gr("V<sub>MCG</sub>", fSpd(spd(g("B153"), true)), "Fig 3-18 " + (inputs.C29 === "Yes" ? "with" : "without") + " nosewheel steering (rounded up)")}
-        ${gr("REFUSAL", fSpd(spd(g("B249"))), "Fig 3-13" + (rosemount ? "B" : "A") + " (planned power TOF)")}
-        ${gr("REFUSAL", fSpd(spd(g("B286"))), "Fig 3-13" + (rosemount ? "B" : "A") + " (maximum power TOF)")}
-        ${gr("V<sub>MCA</sub> IN GROUND EFFECT (1 ENG INOP)", fSpd(spd(g("B156"), true)), "Fig 3-19 (rounded up)")}
-        ${cell("ROTATION", fSpd(spd(addG(vr))), { fig: "Fig 3-14 + gust " + gustInc + " kt" })}
-        ${cell("TAKEOFF", fSpd(spd(addG(vto))), { fig: "Fig 3-15 + gust " + gustInc + " kt" })}
-        ${cell("ROTATION", fSpd(spd(addG(meRot))), { fig: "Max effort take-off speed − 5 kt (Part 3) + gust" })}
-        ${cell("TAKEOFF", fSpd(spd(addG(meVto))), { fig: "Fig 3-17 + gust " + gustInc + " kt" })}
-        ${gr("V<sub>MCA</sub> OUT OF GROUND EFFECT (1 ENG INOP)", fSpd(spd(g("B159"), true)), "Fig 3-20 (rounded up)")}
-        ${gr("OBSTACLE CLEARANCE", fSpd(spd(addG(vobs))), "Fig 3-16 + gust")}
-        ${gr("OBSTACLE CLEARANCE", fSpd(spd(addG(meVobs))), "Fig 3-17 + gust")}
-        ${gr("V<sub>MCA</sub> OUT OF GROUND EFFECT (2 ENG INOP)", fSpd(spd(g("B162"), true)), "Fig 3-20 (rounded up)")}
-        ${gr("3 ENG CLIMB", fSpd(spd(climb3)), "Fig 4-15 (uncorrected — see README)")}
-        ${gr("3 ENG CLIMB", fSpd(spd(climb3)), "Fig 4-15 (uncorrected)")}
+        ${gr("V<sub>MCG</sub>", fSpd(spd(g("B153"), true)), "Fig 3-18 " + (inputs.C29 === "Yes" ? "with" : "without") + " nosewheel steering (rounded up)", "B153")}
+        ${gr("REFUSAL", fSpd(spd(g("B249"))), "Fig 3-13" + (rosemount ? "B" : "A") + " (planned power TOF)", "B249")}
+        ${gr("REFUSAL", fSpd(spd(g("B286"))), "Fig 3-13" + (rosemount ? "B" : "A") + " (maximum power TOF)", "B286")}
+        ${gr("V<sub>MCA</sub> IN GROUND EFFECT (1 ENG INOP)", fSpd(spd(g("B156"), true)), "Fig 3-19 (rounded up)", "B156")}
+        ${cell("ROTATION", fSpd(spd(addG(vr))), { fig: "Fig 3-14 + gust " + gustInc + " kt", src: ["B136", "B34"] })}
+        ${cell("TAKEOFF", fSpd(spd(addG(vto))), { fig: "Fig 3-15 + gust " + gustInc + " kt", src: ["B141", "B34"] })}
+        ${cell("ROTATION", fSpd(spd(addG(meRot))), { fig: "Max effort take-off speed − 5 kt (Part 3) + gust", src: ["B165", "B34"] })}
+        ${cell("TAKEOFF", fSpd(spd(addG(meVto))), { fig: "Fig 3-17 + gust " + gustInc + " kt", src: ["B165", "B34"] })}
+        ${gr("V<sub>MCA</sub> OUT OF GROUND EFFECT (1 ENG INOP)", fSpd(spd(g("B159"), true)), "Fig 3-20 (rounded up)", "B159")}
+        ${gr("OBSTACLE CLEARANCE", fSpd(spd(addG(vobs))), "Fig 3-16 + gust", ["B146", "B34"])}
+        ${gr("OBSTACLE CLEARANCE", fSpd(spd(addG(meVobs))), "Fig 3-17 + gust", ["B169", "B34"])}
+        ${gr("V<sub>MCA</sub> OUT OF GROUND EFFECT (2 ENG INOP)", fSpd(spd(g("B162"), true)), "Fig 3-20 (rounded up)", "B162")}
+        ${gr("3 ENG CLIMB", fSpd(spd(climb3)), "Fig 4-15 (uncorrected — see README)", "B445")}
+        ${gr("3 ENG CLIMB", fSpd(spd(climb3)), "Fig 4-15 (uncorrected)", "B445")}
         ${gr("", "")}
-        ${gr("4 ENG CLIMB", fSpd(spd(climb4)), "Fig 4-7")}
-        ${gr("4 ENG CLIMB", fSpd(spd(climb4)), "Fig 4-7")}
+        ${gr("4 ENG CLIMB", fSpd(spd(climb4)), "Fig 4-7", "B442")}
+        ${gr("4 ENG CLIMB", fSpd(spd(climb4)), "Fig 4-7", "B442")}
       </div>
       <div class="ldghead">LANDING DATA FOR FLAP SETTINGS ${mark("4 REV")} 4/REV ${mark("2 REV / 2 GI")} 2/REV ${mark("4 GI")} 4/GND IDLE</div>
       <div class="g4">
-        ${cell("GROSS WEIGHT", isOff(lgw) ? "" : fmtInt(lgw * 1000), { span: 4 })}
+        ${cell("GROSS WEIGHT", isOff(lgw) ? "" : fmtInt(lgw * 1000), { span: 4, fig: "Landing gross weight", src: "B20" })}
         ${head("MAX EFFORT 100%", 1)}${head("100%", 1)}${head("50%", 1)}${head("0%", 1)}
-        ${cell("APPROACH", lspd(g("B485"), 10), { fig: "Threshold (max effort) + 10 kt + gust" })}
-        ${cell("APPROACH", lspd(g("B467"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust" })}
-        ${cell("APPROACH", lspd(g("B473"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust" })}
-        ${cell("APPROACH", lspd(g("B479"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust" })}
-        ${cell("THRESHOLD", lspd(g("B485"), 0), { fig: "Fig 9-3 max effort line + gust" })}
-        ${cell("THRESHOLD", lspd(g("B467"), 0), { fig: "Fig 9-3 + gust" })}
-        ${cell("THRESHOLD", lspd(g("B473"), 0), { fig: "Fig 9-3 + gust" })}
-        ${cell("THRESHOLD", lspd(g("B479"), 0), { fig: "Fig 9-3 + gust" })}
-        ${cell("TOUCHDOWN", lspd(g("B470"), 0), { fig: "Fig 9-4 (same as 100 %) + gust" })}
-        ${cell("TOUCHDOWN", lspd(g("B470"), 0), { fig: "Fig 9-4 + gust" })}
-        ${cell("TOUCHDOWN", lspd(g("B476"), 0), { fig: "Fig 9-4 + gust" })}
-        ${cell("TOUCHDOWN", lspd(g("B482"), 0), { fig: "Fig 9-4 + gust" })}
-        ${cell("LANDING GND ROLL", fInt(g("B517")), { fig: "Fig 9-6, 100 % flaps" })}
-        ${cell("LANDING DISTANCE", ldist(g("B501"), g("B517")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6" })}
-        ${cell("LANDING DISTANCE", ldist(g("B533"), g("B549")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6" })}
-        ${cell("LANDING DISTANCE", ldist(g("B565"), g("B581")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6" })}
+        ${cell("APPROACH", lspd(g("B485"), 10), { fig: "Threshold (max effort) + 10 kt + gust", src: ["B485", "B34"] })}
+        ${cell("APPROACH", lspd(g("B467"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust", src: ["B467", "B34"] })}
+        ${cell("APPROACH", lspd(g("B473"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust", src: ["B473", "B34"] })}
+        ${cell("APPROACH", lspd(g("B479"), 10), { fig: "Fig 9-3 threshold + 10 kt + gust", src: ["B479", "B34"] })}
+        ${cell("THRESHOLD", lspd(g("B485"), 0), { fig: "Fig 9-3 max effort line + gust", src: ["B485", "B34"] })}
+        ${cell("THRESHOLD", lspd(g("B467"), 0), { fig: "Fig 9-3 + gust", src: ["B467", "B34"] })}
+        ${cell("THRESHOLD", lspd(g("B473"), 0), { fig: "Fig 9-3 + gust", src: ["B473", "B34"] })}
+        ${cell("THRESHOLD", lspd(g("B479"), 0), { fig: "Fig 9-3 + gust", src: ["B479", "B34"] })}
+        ${cell("TOUCHDOWN", lspd(g("B470"), 0), { fig: "Fig 9-4 (same as 100 %) + gust", src: ["B470", "B34"] })}
+        ${cell("TOUCHDOWN", lspd(g("B470"), 0), { fig: "Fig 9-4 + gust", src: ["B470", "B34"] })}
+        ${cell("TOUCHDOWN", lspd(g("B476"), 0), { fig: "Fig 9-4 + gust", src: ["B476", "B34"] })}
+        ${cell("TOUCHDOWN", lspd(g("B482"), 0), { fig: "Fig 9-4 + gust", src: ["B482", "B34"] })}
+        ${cell("LANDING GND ROLL", fInt(g("B517")), { fig: "Fig 9-6, 100 % flaps", src: "B517" })}
+        ${cell("LANDING DISTANCE", ldist(g("B501"), g("B517")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6", src: ["B501", "B517"] })}
+        ${cell("LANDING DISTANCE", ldist(g("B533"), g("B549")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6", src: ["B533", "B549"] })}
+        ${cell("LANDING DISTANCE", ldist(g("B565"), g("B581")), { fig: "Fig 9-5 (50 ft), roll Fig 9-6", src: ["B565", "B581"] })}
       </div>
       <div class="foot">C-130 TOLD CARD</div>`;
 
@@ -372,16 +373,99 @@
       `<div class="chk ${c.ok === "info" ? "info" : c.ok === null ? "na" : c.ok ? "go" : "nogo"}"><span class="st">${c.ok === "info" ? "NOTE" : c.ok === null ? "CHECK" : c.ok ? "GO" : "NO-GO"}</span><span>${esc(c.name)}${c.detail ? `<small>${esc(c.detail)}</small>` : ""}</span></div>`).join("");
   }
 
-  // ---------- figure tips ----------
-  const tip = document.getElementById("tip");
+  // ---------- "how was this computed?" ----------
+  // Tapping a card box lists the inputs and every Calc-sheet step its value depended on
+  // in this run (the branch actually taken), in workbook order, with the chart used.
+  const sheet = document.getElementById("trace");
+  const inputLabel = {};
+  for (const it of D.inputs) if (it.label) inputLabel["C" + it.row] = (META["C" + it.row] && META["C" + it.row].label) || it.label;
+  const NOISE = /^constant |\(1\/0\)$|^Fleet row$/;
+
+  function fmtTrace(v) {
+    if (v === null || v === undefined || v === "") return '<span class="offc">off chart</span>';
+    if (engine.isErr(v)) return '<span class="offc">' + esc(String(v)) + "</span>";
+    if (typeof v === "boolean") return v ? "yes" : "no";
+    if (typeof v !== "number") return esc(v);
+    const a = Math.abs(v);
+    if (a >= 1000) return Math.round(v).toLocaleString("en-US");
+    if (a >= 100) return (Math.round(v * 10) / 10).toString();
+    return (Math.round(v * 1000) / 1000).toString();
+  }
+  function figOf(r) {
+    const c = D.values["C" + r];
+    if (typeof c !== "string") return "";
+    const m = /\(Fig ([^)]+)\)/.exec(c);
+    return m ? "Fig " + m[1] : c.startsWith("axis:") ? "" : c;
+  }
+
+  function openTrace(el) {
+    const src = (el.dataset.src || "").split(",").filter(Boolean);
+    const title = el.querySelector(".lab").innerHTML;
+    const value = el.querySelector(".val").innerHTML;
+    let body = "";
+    if (src.length) {
+      const deps = engine.trace(src);
+      const rows = new Set(), inp = new Set();
+      for (const k of deps) {
+        const m = /^(Calc|Inputs)!([A-Z]+)(\d+)$/.exec(k);
+        if (!m) continue;
+        if (m[1] === "Inputs") inp.add(m[2] + m[3]); else rows.add(+m[3]);
+      }
+      const steps = [...rows].sort((a, b) => a - b).filter((r) => {
+        const lab = D.labels[r];
+        if (!lab || NOISE.test(lab)) return false;
+        const c = D.values["C" + r];
+        return !(typeof c === "string" && c.startsWith("axis:")); // page-coordinate transfers between chart panels
+      });
+      const inpRows = [...inp].sort((a, b) => +a.slice(1) - +b.slice(1)).filter((a) => inputLabel[a]);
+      body += `<h3>Inputs used</h3><table class="tr">${inpRows.map((a) =>
+        `<tr><td>${esc(inputLabel[a])}</td><td class="n">${inputs[a] === null || inputs[a] === undefined || inputs[a] === "" ? "<i>auto</i>" : esc(inputs[a])}</td></tr>`).join("")}</table>`;
+      body += `<h3>Chart steps (${steps.length})</h3><table class="tr">${steps.map((r) => {
+        const f = figOf(r);
+        return `<tr${src.includes("B" + r) ? ' class="final"' : ""}><td>${esc(D.labels[r])}${f ? `<small>${esc(f)}</small>` : ""}</td><td class="n">${fmtTrace(engine.get("B" + r))}</td></tr>`;
+      }).join("")}</table>`;
+      body += `<p class="hint">Values in page units (e.g. “x (transfer)”, “y at baseline”) are positions on the chart used to pass from one panel to the next, as when you follow a line with a ruler. Steps come from the Calc sheet of C-130H_TOLD_Database.xlsx.</p>`;
+    } else {
+      body = `<p class="hint">This box is an input or is not computed by the workbook.</p>`;
+    }
+    sheet.querySelector(".sh-title").innerHTML = title;
+    sheet.querySelector(".sh-val").innerHTML = value;
+    sheet.querySelector(".sh-fig").textContent = el.dataset.fig || "";
+    sheet.querySelector(".sh-body").innerHTML = body;
+    sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+    sheet.querySelector(".sh-panel").scrollTop = 0;
+  }
+  function closeTrace() { sheet.hidden = true; document.body.classList.remove("sheet-open"); }
   document.addEventListener("click", (ev) => {
-    const c = ev.target.closest("[data-fig]");
-    if (!c) { tip.hidden = true; return; }
-    tip.textContent = c.dataset.fig; tip.hidden = false;
-    const r = c.getBoundingClientRect();
-    tip.style.left = Math.max(8, Math.min(window.innerWidth - 268, r.left)) + "px";
-    tip.style.top = (window.scrollY + r.bottom + 4) + "px";
+    if (ev.target.closest(".sh-close") || ev.target === sheet) return closeTrace();
+    const c = ev.target.closest(".told .c[data-fig], .told .c[data-src]");
+    if (c) openTrace(c);
   });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !sheet.hidden) closeTrace(); });
+
+  // ---------- day / night ----------
+  // auto = follow the device; day / night = forced. Stored per device.
+  const THEME_KEY = "told.theme";
+  const themeBtn = document.getElementById("btn-theme");
+  const ICON = { auto: "◐", day: "☀", night: "☾" }, NAME = { auto: "Auto", day: "Day", night: "Night" };
+  function applyTheme(mode) {
+    if (mode === "day" || mode === "night") document.documentElement.dataset.theme = mode;
+    else delete document.documentElement.dataset.theme;
+    const dark = mode === "night" || (mode !== "day" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#16181c" : "#f2f3f5";
+    themeBtn.innerHTML = `<span aria-hidden="true">${ICON[mode]}</span><span class="tlabel">${NAME[mode]}</span>`;
+    themeBtn.setAttribute("aria-label", "Theme: " + NAME[mode] + " (tap to change)");
+  }
+  let theme = (() => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; } })();
+  applyTheme(theme);
+  themeBtn.addEventListener("click", () => {
+    theme = theme === "auto" ? "day" : theme === "day" ? "night" : "auto";
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    applyTheme(theme);
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme(theme));
 
   buildForm();
   // expose for testing

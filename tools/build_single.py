@@ -35,7 +35,7 @@ def main():
             return m.group(1) + 'src="data:image/png;base64,' + base64.b64encode(f.read()).decode() + '"'
 
     html = re.sub(r'(<img\b[^>]*?\s)src="([^"]+\.png)"', inline_img, html)
-    assert not re.search(r'src="(?!data:)', html) and 'href="styles.css"' not in html, "something was not inlined"
+    assert not re.search(r'<(?:script|img)\b[^>]*\ssrc="(?!data:)', html) and 'href="styles.css"' not in html, "something was not inlined"
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     out = os.path.join(ROOT, "dist", "C130-TOLD.html")
     with open(out, "w", encoding="utf-8", newline="\n") as f:

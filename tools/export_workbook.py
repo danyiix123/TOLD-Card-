@@ -31,6 +31,9 @@ def main():
 
     calc = wb["Calc"]
     formulas, values, cache = {}, {}, {}
+    # step names (column A) for the "how was this computed" trace; never used by formulas
+    labels = {str(r): calc.cell(r, 1).value for r in range(1, calc.max_row + 1)
+              if isinstance(calc.cell(r, 1).value, str)}
     needed = {}  # sheet -> set(rows)
     for row in calc.iter_rows():
         for c in row:
@@ -88,6 +91,7 @@ def main():
         "source": src.replace("\\", "/").split("/")[-1],
         "formulas": formulas,
         "values": values,
+        "labels": labels,
         "fleet": sheet_cells("Fleet", "ABCDEFG"),
         "inputs": inputs,
         "validations": validations,

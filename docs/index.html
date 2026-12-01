@@ -11,10 +11,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TOLD">
-<meta name="theme-color" content="#111418">
+<meta name="theme-color" content="#16181c">
+<script>try { var t = localStorage.getItem("told.theme"); if (t === "day" || t === "night") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
-:root { --bg: #eef1f4; --card: #fff; --ink: #14181d; --muted: #5d6773; --line: #d5dbe1; --accent: #0b5cad; --on-accent: #fff; --bad: #b3261e; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111418; --card: #1a1f25; --ink: #e8ecf0; --muted: #9aa5b1; --line: #2c343d; --accent: #4a9be8; --on-accent: #06121f; --bad: #ff8a80; color-scheme: dark; } }
+:root { --bg: #f2f3f5; --card: #fff; --ink: #111418; --muted: #6a7480; --line: #dde1e6; --accent: #0a6fd6; --on-accent: #fff; --bad: #c62828; color-scheme: light; }
+:root[data-theme="night"] { --bg: #0e1013; --card: #1c1f24; --ink: #f1f3f5; --muted: #949ca6; --line: #2d3238; --accent: #3d9cf5; --on-accent: #04111e; --bad: #ff6b62; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="day"]) { --bg: #0e1013; --card: #1c1f24; --ink: #f1f3f5; --muted: #949ca6; --line: #2d3238; --accent: #3d9cf5; --on-accent: #04111e; --bad: #ff6b62; color-scheme: dark; } }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; place-items: center;

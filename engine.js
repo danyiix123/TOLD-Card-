@@ -157,22 +157,31 @@
     const db = bundle.db;
 
     let inputs = {}; let memo = new Map(); let busy = new Set();
+    // dependency edges actually used in this run (IF only follows the branch taken)
+    let edges = new Map(); const stack = [];
+    function note(ref) {
+      if (!stack.length) return;
+      const top = stack[stack.length - 1];
+      let s = edges.get(top); if (!s) edges.set(top, (s = new Set()));
+      s.add(ref);
+    }
 
     function cellValue(sheet, r, c) {
       if (sheet === "Calc") {
         const a = colStr(c) + r;
+        note("Calc!" + a);
         if (memo.has(a)) return memo.get(a);
         const ast = parsed.get(a);
         if (!ast) { const v = calcValues[a]; return v === undefined ? BLANK : v; }
         if (busy.has(a)) throw new Error("circular reference at Calc!" + a);
-        busy.add(a);
-        let v = evalNode(ast);
-        busy.delete(a);
+        busy.add(a); stack.push("Calc!" + a);
+        let v;
+        try { v = evalNode(ast); } finally { stack.pop(); busy.delete(a); }
         if (v && v.n === "rangeval") v = rangeTopLeft(v);
         if (typeof v === "number" && !isFinite(v)) v = E.NUM;
         memo.set(a, v); return v;
       }
-      if (sheet === "Inputs") { const v = inputs[colStr(c) + r]; return v === undefined || v === "" ? BLANK : v; }
+      if (sheet === "Inputs") { note("Inputs!" + colStr(c) + r); const v = inputs[colStr(c) + r]; return v === undefined || v === "" ? BLANK : v; }
       if (sheet === "Fleet") { const v = fleet[colStr(c) + r]; return v === undefined ? BLANK : v; }
       const s = db[sheet];
       if (!s) throw new Error("sheet not in bundle: " + sheet);
@@ -312,8 +321,19 @@
 
     return {
       // inputs: { C5: "Z21015", C7: 20, ... } (Inputs sheet column C addresses)
-      run(inp) { inputs = inp || {}; memo = new Map(); busy = new Set(); return this; },
+      run(inp) { inputs = inp || {}; memo = new Map(); busy = new Set(); edges = new Map(); return this; },
       get(addr) { const { r, c } = splitAddr(addr); return cellValue("Calc", r, c); },
+      // every Calc / Inputs cell that the given Calc cells depended on in the last run
+      trace(addrs) {
+        const seen = new Set(), out = [];
+        const todo = addrs.map((a) => "Calc!" + a);
+        for (const a of addrs) this.get(a); // make sure they are evaluated
+        while (todo.length) {
+          const k = todo.pop(); if (seen.has(k)) continue; seen.add(k); out.push(k);
+          const s = edges.get(k); if (s) for (const d of s) if (!seen.has(d)) todo.push(d);
+        }
+        return out;
+      },
       formulaCount: parsed.size,
       isErr,
     };
