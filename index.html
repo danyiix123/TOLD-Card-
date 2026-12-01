@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-130H TOLD Card</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">C-130H TOLD</div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-page="inputs" role="tab">1 · Inputs</button>
+    <button class="tab" data-page="card" role="tab">2 · TOLD Card</button>
+  </nav>
+</header>
+
+<main id="page-inputs" class="page active">
+  <form id="input-form" autocomplete="off" novalidate></form>
+  <div class="actionbar">
+    <button type="button" id="btn-reset" class="ghost">Reset to defaults</button>
+    <button type="button" id="btn-compute" class="primary">Compute TOLD card →</button>
+  </div>
+</main>
+
+<main id="page-card" class="page">
+  <div id="banners"></div>
+  <div class="card-tools">
+    <button type="button" class="ghost" data-goto="inputs">← Edit inputs</button>
+    <button type="button" class="ghost" id="btn-print">Print card</button>
+  </div>
+  <section id="card-front" class="told" aria-label="TOLD card front side"></section>
+  <section id="card-back" class="told" aria-label="TOLD card back side"></section>
+  <section id="checks" class="checks" aria-label="Go / no-go checks"></section>
+  <p class="disclaimer">Planning aid only — computed from CSTO XX1C-130H-1-1 charts as digitized in C-130H_TOLD_Database.xlsx. Cross-check against the flight manual before operational use. Tap any box to see the figure it comes from.</p>
+</main>
+
+<div id="tip" class="tip" hidden></div>
+
+<script src="data/workbook.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+[
+ {
+  "name": "default card (Z21015, SL, 30C, 140k)",
+  "set": {}
+ },
+ {
+  "name": "Z21012 5000ft 35C tailwind gust, wet, uphill, reduced power, all bleed off, heavy",
+  "set": {
+   "C5": "Z21012",
+   "C7": 5000,
+   "C8": 29.92,
+   "C10": 35,
+   "C11": 90,
+   "C12": 8000,
+   "C13": 1,
+   "C14": 12,
+   "C16": 270,
+   "C17": 10,
+   "C18": 18,
+   "C20": 85000,
+   "C21": 50000,
+   "C22": 20000,
+   "C23": 30,
+   "C24": 100,
+   "C25": "All off",
+   "C27": "Reduced",
+   "C28": 950,
+   "C37": 120000,
+   "C38": "4 REV",
+   "C41": "No"
+  }
+ },
+ {
+  "name": "cold SL -20C, 100% engines, light, NWS, strong gusting headwind, PA override",
+  "set": {
+   "C5": "Z21016",
+   "C9": 0,
+   "C10": -20,
+   "C11": 180,
+   "C12": 6000,
+   "C16": 170,
+   "C17": 20,
+   "C18": 30,
+   "C20": 80000,
+   "C21": 20000,
+   "C22": 0,
+   "C24": 100,
+   "C27": "Mil/Max Cont",
+   "C29": "Yes",
+   "C33": 350,
+   "C34": 3000,
+   "C38": "4 GI"
+  }
+ },
+ {
+  "name": "hot high heavy (off-chart expected)",
+  "set": {
+   "C5": "Z21014",
+   "C7": 9000,
+   "C8": 29.5,
+   "C10": 45,
+   "C20": 90000,
+   "C21": 60000,
+   "C22": 25000,
+   "C12": 7000
+  }
+ },
+ {
+  "name": "icy RCR 5, downhill, anti-skid inop, crosswind, ACT speed given",
+  "set": {
+   "C5": "Z21013",
+   "C7": 1500,
+   "C8": 30.1,
+   "C10": 5,
+   "C11": 300,
+   "C12": 10000,
+   "C13": -1,
+   "C14": 5,
+   "C16": 250,
+   "C17": 15,
+   "C18": 0,
+   "C20": 84000,
+   "C21": 30000,
+   "C22": 6000,
+   "C30": "Inoperative",
+   "C35": 90,
+   "C41": "No"
+  }
+ },
+ {
+  "name": "RSC 4 slush, 95%, reduced 1000C, Rosemount",
+  "set": {
+   "C5": "Z21016",
+   "C7": 300,
+   "C10": 22,
+   "C12": 8500,
+   "C15": 4,
+   "C16": 100,
+   "C17": 8,
+   "C20": 86000,
+   "C21": 35000,
+   "C22": 10000,
+   "C27": "Reduced",
+   "C28": 1000
+  }
+ },
+ {
+  "name": "default card recomputed (after other scenarios)",
+  "set": {}
+ },
+ {
+  "name": "default card with headwind credit off",
+  "set": {
+   "C41": "No"
+  }
+ }
+]
