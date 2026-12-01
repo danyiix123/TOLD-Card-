@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chart atlas check</title>
+<!-- Developer check: every chart drawing used by the TOLD card, for the current/default inputs.
+     Serve the told-card folder and open /test/atlas.html (needs dist/C130-TOLD.html built). -->
+<style>
+  body { margin: 0; font: 12px Arial, sans-serif; background: #fff; }
+  .item { width: 640px; display: inline-block; vertical-align: top; margin: 0 6px 10px 0; }
+  .item h4 { margin: 2px 0; font-size: 12px; }
+  .chart figcaption { font-weight: 700; }
+  .chart-scroll { border: 1px solid #ccc; }
+  .chart-scroll svg { width: 100%; display: block; }
+  .chart .path { fill: none; stroke: #e0201b; stroke-width: 1.8; stroke-linejoin: round; }
+  .chart .arrowhead { fill: #e0201b; }
+  .chart .dot { fill: #fff; stroke: #e0201b; stroke-width: 1.6; }
+  .chart .lbl { font: 700 8.5px Arial; fill: #c4161c; paint-order: stroke; stroke: #fff; stroke-width: 2.6px; }
+  .chart .lbl.small { font-size: 7.5px; }
+  .chart .resbg { fill: #e0201b; } .chart .res { font: 700 9px Arial; fill: #fff; }
+  .offc { color: #c00; }
+</style>
+<body>
+<iframe id="f" src="../dist/C130-TOLD.html" style="display:none"></iframe>
+<div id="out"></div>
+<script>
+f.onload = () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  d.getElementById("btn-compute").click();
+  const cells = [...d.querySelectorAll(".told .c[data-src]")];
+  const q = new URLSearchParams(location.search), from = +(q.get("from") || 0), n = +(q.get("n") || 999);
+  const seen = new Set(); let html = "", idx = 0;
+  for (const c of cells) {
+    const src = c.dataset.src.split(",");
+    const lab = c.querySelector(".lab").innerText.replace(/\s+/g, " ");
+    const figs = w.__told.charts(src);
+    const key = figs.replace(/href="[^"]+"/g, "");
+    if (!figs || seen.has(key)) continue;
+    seen.add(key);
+    if (idx++ < from || idx > from + n) continue;
+    html += `<div class="item"><h4>${lab} = ${c.querySelector(".val").innerText.replace(/\s+/g, " ")}</h4>${figs}</div>`;
+  }
+  document.getElementById("out").innerHTML = html;
+  document.title = "done " + seen.size;
+};
+</script>
+</body>

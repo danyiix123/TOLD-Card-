@@ -323,6 +323,8 @@
       // inputs: { C5: "Z21015", C7: 20, ... } (Inputs sheet column C addresses)
       run(inp) { inputs = inp || {}; memo = new Map(); busy = new Set(); edges = new Map(); return this; },
       get(addr) { const { r, c } = splitAddr(addr); return cellValue("Calc", r, c); },
+      // evaluate a formula expression in the Calc sheet's context (last run's inputs)
+      evalExpr(src) { const v = evalNode(parse(src, "Calc")); return v && v.n === "rangeval" ? rangeTopLeft(v) : v; },
       // every Calc / Inputs cell that the given Calc cells depended on in the last run
       trace(addrs) {
         const seen = new Set(), out = [];

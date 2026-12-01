@@ -406,71 +406,186 @@
   const firstRef = (f, re) => { const m = re.exec(D.formulas[f] || ""); return m ? m[1] : null; };
   const nfmt = (v, d) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString());
 
+  // Workbook rows that convert a physical value to a page coordinate ("axis: value -> page")
+  // or back ("axis: page coord -> value"): used to label the entry and the result in real units.
+  const toValueOf = {};
+  for (const [a, f] of Object.entries(D.formulas)) {
+    if (a[0] !== "B") continue;
+    const c = D.values["C" + a.slice(1)];
+    if (typeof c === "string" && c.startsWith("axis: page coord -> value")) {
+      const m = /\$B\$(\d+)/.exec(f); if (m) toValueOf[m[1]] = a.slice(1);
+    }
+  }
+  function entryValue(inRow) {
+    const c = D.values["C" + inRow];
+    if (typeof c === "string" && c.startsWith("axis: value -> page")) {
+      const m = /\$B\$(\d+)/.exec(D.formulas["B" + inRow] || ""); if (m) return engine.get("B" + m[1]);
+    }
+    return null;
+  }
+  // the workbook table behind a lookup row (for drawing along the guide lines)
+  const tableCache = {};
+  function tableData(r, name) {
+    if (tableCache[name]) return tableCache[name];
+    const cn = (s) => [...s].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+    const mm = /'(DB [^']+)'!\$([A-Z]+)\$(\d+):\$([A-Z]+)\$(\d+)/.exec(D.formulas["H" + r] || "");
+    const e = /\(\$B\$(\d+)-\(?(-?[\d.]+)\)?\)\/([\d.]+)/.exec(D.formulas["E" + r] || "");
+    if (!mm || !e) return null;
+    const sh = D.db[mm[1]], c1 = cn(mm[2]), c2 = cn(mm[4]), hr = +mm[3];
+    const hdr = sh[hr].slice(c1 - 1, c2);
+    return (tableCache[name] = { hdr, row: (k) => (sh[hr + 1 + k] || []).slice(c1 - 1, c2), r0: +e[2], step: +e[3] });
+  }
+
+  // the condition value a lookup row uses: the first argument of its MATCH(...), evaluated
+  function matchArg(f) {
+    const i = (f || "").indexOf("MATCH(");
+    if (i < 0) return null;
+    let depth = 0, j = i + 6;
+    for (; j < f.length; j++) {
+      const ch = f[j];
+      if (ch === "(") depth++; else if (ch === ")") depth--; else if (ch === "," && depth === 0) break;
+    }
+    try { const v = engine.evalExpr(f.slice(i + 6, j)); return typeof v === "number" ? v : null; } catch (e) { return null; }
+  }
+
   function chartSteps(rows) {
     const byFig = new Map();
     for (const r of rows) {
       const t = tableOf(r); const g = t && CH.tables[t];
       if (!g || !CH.figures[g.fig]) continue;
-      const inRow = firstRef("E" + r, /\(\$B\$(\d+)-/), colRow = firstRef("H" + r, /MATCH\(\$B\$(\d+),/);
-      const vin = inRow ? engine.get("B" + inRow) : null, vout = engine.get("B" + r);
-      const vcol = colRow ? engine.get("B" + colRow) : null;
+      // the step's input: E = IF(OR(<in>="",...),"",(<in>-(r0))/step); <in> may be a Calc cell or an input
+      const inExpr = (/IF\(OR\((.+?)="",/.exec(D.formulas["E" + r] || "") || [])[1] || "";
+      const inRow = (/^\$B\$(\d+)$/.exec(inExpr) || [])[1] || null;
+      let vin = null;
+      try { vin = inExpr ? engine.evalExpr(inExpr) : null; } catch (e) { vin = null; }
+      const vout = engine.get("B" + r);
+      const vcol = matchArg(D.formulas["H" + r]);
       if (!byFig.has(g.fig)) byFig.set(g.fig, []);
-      byFig.get(g.fig).push({ r, t, g, vin, vout, vcol, label: D.labels[r] });
+      byFig.get(g.fig).push({ r, t, g, inRow, vin, vout, vcol });
     }
-    return byFig;
+    // split each figure into separate reading paths (one per chain of steps)
+    const out = new Map();
+    for (const [fid, steps] of byFig) {
+      const paths = [];
+      for (const s of steps) {
+        const cur = paths[paths.length - 1];
+        if (cur && String(s.inRow) === String(cur[cur.length - 1].r)) cur.push(s); else paths.push([s]);
+      }
+      const seen = new Set(), uniq = [];
+      for (const p of paths) { const k = p.map((s) => s.t + ":" + s.vin + ":" + s.vout + ":" + s.vcol).join("|"); if (!seen.has(k)) { seen.add(k); uniq.push(p); } }
+      out.set(fid, uniq);
+    }
+    return out;
   }
 
-  function drawFigure(fid, steps) {
-    const F = CH.figures[fid];
-    const coord = (ax, v) => (ax === "page" ? v : F.axes[ax].a + F.axes[ax].b * v);
+  function paramText(g, v) {
+    if (v === null || v === undefined || v === "") return "";
+    if (g.paramMap) return g.paramMap[String(v)] || String(v);
+    return (g.param || "{v}").replace("{v1000}", nfmt(+v * 1000, 0)).replace("{v}", nfmt(+v, 2));
+  }
+
+  // one reading path on figure F -> {pts, marks, entry, result, words, ok}
+  function tracePath(F, steps) {
+    const off = F.offset || [0, 0];
+    const ax = (name, v) => F.axes[name].a + F.axes[name].b * v;
+    const pg = (dir, v) => v - (dir === "x" ? off[0] : off[1]); // workbook page units -> picture
     const ok = steps.every((s) => typeof s.vin === "number" && typeof s.vout === "number");
-    const [bx0, by0, bx1, by1] = F.box, W = bx1 - bx0, H = by1 - by0;
-    let svg = `<image href="${F.img}" x="${bx0}" y="${by0}" width="${W}" height="${H}"/>`;
-    const txt = (x, y, s, anchor, cls) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" class="${cls || "lbl"}">${esc(s)}</text>`;
-    const words = [];
-    if (ok) {
-      const pts = [], marks = [];
-      steps.forEach((s, i) => {
-        const g = s.g, P = F.panels[g.panel];
-        const cin = coord(g.in.axis, s.vin), cout = coord(g.out.axis, s.vout);
-        const pt = g.in.dir === "y" ? [cout, cin] : [cin, cout];
+    if (!ok) return { ok: false };
+    const pts = [], marks = [], words = [];
+    let entry = null;
+    steps.forEach((s, i) => {
+      const g = s.g, P = F.panels[g.panel];
+      let a, b; // point where the step starts on its own grid, and where it ends
+      const mid = [];
+      if (g.kind === "guide") {
+        const T = tableData(s.r, s.t);
+        const h = g.flow === "h"; // horizontal flow: in/out are y, grid scale along x
+        const cin = pg(h ? "y" : "x", s.vin), cout = pg(h ? "y" : "x", s.vout);
+        const c = (v) => ax(g.col, v);
+        a = h ? [c(g.base), cin] : [cin, c(g.base)];
+        b = h ? [c(s.vcol), cout] : [cout, c(s.vcol)];
+        if (T) { // follow the guide line through every grid column between baseline and value
+          const f = (s.vin - T.r0) / T.step, k = Math.floor(f), w = f - k, r0 = T.row(k), r1 = T.row(k + 1);
+          const lo = Math.min(g.base, s.vcol), hi = Math.max(g.base, s.vcol);
+          const cols = T.hdr.map((v, j) => [v, j]).filter(([v]) => typeof v === "number" && v > lo && v < hi);
+          cols.sort((p, q) => (s.vcol > g.base ? p[0] - q[0] : q[0] - p[0]));
+          for (const [v, j] of cols) {
+            if (typeof r0[j] !== "number" || typeof r1[j] !== "number") continue;
+            const y = pg(h ? "y" : "x", r0[j] + w * (r1[j] - r0[j]));
+            mid.push(h ? [c(v), y] : [y, c(v)]);
+          }
+        }
+        if (i === 0) {
+          const start = h ? [g.enter === "right" ? P[2] : P[0], cin] : [cin, g.enter === "top" ? P[1] : P[3]];
+          pts.push(start); entry = { p: start, dir: h ? "h" : "v", v: entryValue(s.inRow) ?? s.vin, unit: F.entryUnit || "" };
+        }
+      } else {
+        const cin = g.in.axis === "page" ? pg(g.in.dir, s.vin) : ax(g.in.axis, s.vin);
+        const cout = g.out.axis === "page" ? pg(g.out.dir, s.vout) : ax(g.out.axis, s.vout);
+        b = g.in.dir === "y" ? [cout, cin] : [cin, cout];
         if (i === 0) {
           const start = g.in.dir === "y" ? [g.enter === "right" ? P[2] : P[0], cin] : [cin, g.enter === "top" ? P[1] : P[3]];
           pts.push(start);
-          const u = g.in.axis !== "page" ? F.axes[g.in.axis].unit : "";
-          const lab = nfmt(s.vin, 1) + " " + u;
-          svg += g.in.dir === "y" ? txt(start[0] + 4, start[1] - 4, lab) : txt(start[0] + 4, start[1] - 5, lab);
-          words.push("enter " + lab);
+          const v = g.in.axis === "page" ? entryValue(s.inRow) : s.vin;
+          entry = { p: start, dir: g.in.dir === "y" ? "h" : "v", v: v ?? s.vin, unit: g.in.axis === "page" ? (F.entryUnit || "") : F.axes[g.in.axis].unit };
         }
-        pts.push(pt);
-        let param = "";
-        if (s.vcol !== null && s.vcol !== undefined && s.vcol !== "") {
-          param = g.paramMap ? (g.paramMap[String(s.vcol)] || String(s.vcol)) : (g.param || "{v}").replace("{v1000}", nfmt(+s.vcol * 1000, 0)).replace("{v}", nfmt(+s.vcol, 2));
-        }
-        marks.push([pt, param]);
-        if (param) words.push(param);
-      });
-      const last = steps[steps.length - 1], g = last.g, P = F.panels[g.panel], lp = pts[pts.length - 1];
-      const end = g.out.dir === "y" ? [g.exit === "left" ? P[0] : P[2], lp[1]] : [lp[0], g.exit === "top" ? P[1] : P[3]];
-      pts.push(end);
-      const unit = g.out.axis !== "page" ? F.axes[g.out.axis].unit : "";
-      const res = nfmt(last.vout, 1) + " " + unit;
-      words.push("read " + res);
-      svg += `<polyline class="path" points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" marker-end="url(#arrow)"/>`;
-      for (const [p, param] of marks) {
-        svg += `<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2"/>`;
+      }
+      if (a) pts.push(a);
+      pts.push(...mid, b);
+      const pt = paramText(g, s.vcol);
+      marks.push([b, pt]);
+      if (pt) words.push(pt);
+    });
+    // leave the chart to read the result
+    const last = steps[steps.length - 1], g = last.g, P = F.panels[g.panel], lp = pts[pts.length - 1];
+    let horiz, exit = g.exit;
+    if (g.kind === "guide") { horiz = g.flow === "h"; exit = exit || (horiz ? "right" : "bottom"); }
+    else { horiz = g.out.dir === "y"; exit = exit || (horiz ? "right" : "bottom"); }
+    const end = horiz ? [exit === "left" ? P[0] : P[2], lp[1]] : [lp[0], exit === "top" ? P[1] : P[3]];
+    pts.push(end);
+    let rv = null, ru = "";
+    if (g.kind === "family" && g.out.axis !== "page") { rv = last.vout; ru = F.axes[g.out.axis].unit; }
+    else if (toValueOf[last.r]) { rv = engine.get("B" + toValueOf[last.r]); ru = F.exitUnit || ""; }
+    const res = typeof rv === "number" ? (nfmt(rv, rv < 20 ? 2 : 1) + " " + ru).trim() : "";
+    if (entry && typeof entry.v === "number") words.unshift("enter " + (nfmt(entry.v, entry.v < 20 && entry.v % 1 ? 2 : 1) + " " + entry.unit).trim());
+    if (res) words.push("read " + res);
+    return { ok: true, pts, marks, entry, end, exit, horiz, res, words };
+  }
+
+  function drawFigure(fid, paths, hideOff) {
+    const F = CH.figures[fid];
+    const [bx0, by0, bx1, by1] = F.box, W = bx1 - bx0, H = by1 - by0;
+    let svg = `<image href="${F.img}" x="${bx0}" y="${by0}" width="${W}" height="${H}"/>`;
+    const txt = (x, y, s, anchor, cls) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" class="${cls || "lbl"}">${esc(s)}</text>`;
+    const lines = []; let anyOk = false;
+    for (const steps of paths) {
+      const R = tracePath(F, steps);
+      if (R.ok) anyOk = true;
+      if (!R.ok) { lines.push('<span class="offc">Off chart: the inputs fall outside this figure.</span>'); continue; }
+      svg += `<polyline class="path" points="${R.pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" marker-end="url(#arrow)"/>`;
+      for (const [p, param] of R.marks) {
+        svg += `<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`;
         if (param) svg += txt(p[0] + 5, p[1] - 5, param, "start", "lbl small");
       }
-      const right = g.exit !== "left";
-      svg += `<rect class="resbg" x="${(right ? end[0] - 74 : end[0] + 3).toFixed(1)}" y="${(end[1] - 19).toFixed(1)}" width="71" height="14" rx="3"/>` +
-        txt(right ? end[0] - 38.5 : end[0] + 38.5, end[1] - 8.6, res, "middle", "res");
+      if (R.entry && R.words.length && R.words[0].startsWith("enter ")) {
+        const lab = R.words[0].slice(6), e = R.entry.p;
+        svg += R.entry.dir === "h" ? txt(e[0] + 4, e[1] - 4, lab) : txt(e[0] + 4, e[1] - 6, lab);
+      }
+      if (R.res) {
+        const e = R.end, wpx = Math.max(52, R.res.length * 5.4 + 10);
+        let x = R.horiz ? (R.exit === "left" ? e[0] + 3 : e[0] - wpx - 3) : e[0] - wpx / 2, y = R.horiz ? e[1] - 19 : (R.exit === "top" ? e[1] + 5 : e[1] - 19);
+        svg += `<rect class="resbg" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${wpx.toFixed(1)}" height="14" rx="3"/>` + txt(x + wpx / 2, y + 10.4, R.res, "middle", "res");
+      }
+      lines.push(esc(R.words.join(" → ")));
     }
+    // a chart that was only checked and did not apply (e.g. the 19,600 in-lb torque limit) is not shown
+    if (!anyOk && hideOff) return "";
     return `<figure class="chart">
       <figcaption>${esc(F.title)}</figcaption>
       <div class="chart-scroll" title="Tap to enlarge"><svg viewBox="${bx0} ${by0} ${W} ${H}" role="img" aria-label="${esc(F.title)} with the reading path drawn">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
         ${svg}</svg></div>
-      <div class="chart-words">${ok ? esc(words.join(" → ")) : '<span class="offc">Off chart: the inputs fall outside this figure.</span>'}</div>
+      <div class="chart-words">${lines.join("<br>")}</div>
     </figure>`;
   }
 
@@ -496,7 +611,8 @@
       const inpRows = [...inp].sort((a, b) => +a.slice(1) - +b.slice(1)).filter((a) => inputLabel[a]);
       const figs = chartSteps([...rows].sort((a, b) => a - b));
       if (figs.size) {
-        body += `<h3>On the chart</h3>` + [...figs].map(([fid, st]) => drawFigure(fid, st)).join("");
+        const valueOk = !el.querySelector(".val .offc");
+        body += `<h3>On the chart</h3>` + [...figs].map(([fid, st]) => drawFigure(fid, st, valueOk)).join("");
         if (src.includes("B34")) body += `<p class="hint">The card adds the gust increment (${fmtTrace(engine.get("B34"))} kt) to the charted speed.</p>`;
         body += `<details class="alldetails"><summary>All inputs and calculation steps</summary>`;
       } else {
@@ -555,5 +671,13 @@
 
   buildForm();
   // expose for testing
-  window.__told = { compute, engine, inputs: () => inputs };
+  window.__told = {
+    compute, engine, inputs: () => inputs,
+    // test hook: the chart drawings for the given source cells (used by the chart atlas check)
+    charts(src) {
+      const rows = new Set();
+      for (const k of engine.trace(src)) { const m = /^Calc!B(\d+)$/.exec(k); if (m) rows.add(+m[1]); }
+      return [...chartSteps([...rows].sort((a, b) => a - b))].map(([f, p]) => drawFigure(f, p, true)).join("");
+    },
+  };
 })();

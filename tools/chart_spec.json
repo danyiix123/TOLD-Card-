@@ -1,90 +1,7017 @@
 {
-  "_doc": "Geometry of the manual charts used to draw the reading path in the app. Each figure: pdf page, panels (located by a y band), axes (fitted from the printed tick labels: dir Y = vertical axis, pick left/right group; dir X = horizontal axis, pick upper/lower group; vals = tick value range; band = perpendicular range). Each workbook table: which figure/panel, the axis of its incoming value (in) and outgoing value (out) - 'page' means the workbook already works in page coordinates - plus entry/exit sides and labels.",
-  "figures": {
-    "3-14s1": {"pdf": "d1", "page": 115, "title": "Fig 3-14 sheet 1 · Rotation speed",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 130], "unit": "KIAS"}}},
-    "3-14s2": {"pdf": "d1", "page": 116, "title": "Fig 3-14 sheet 2 · Rotation speed (Rosemount)",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 130], "unit": "KIAS"}}},
-    "3-15s1": {"pdf": "d1", "page": 117, "title": "Fig 3-15 sheet 1 · Take-off speed",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 140], "unit": "KIAS"}}},
-    "3-15s2": {"pdf": "d1", "page": 118, "title": "Fig 3-15 sheet 2 · Take-off speed (Rosemount)",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 140], "unit": "KIAS"}}},
-    "3-16s1": {"pdf": "d1", "page": 119, "title": "Fig 3-16 sheet 1 · Obstacle clearance speed",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 160], "unit": "KIAS"}}},
-    "3-16s2": {"pdf": "d1", "page": 120, "title": "Fig 3-16 sheet 2 · Obstacle clearance speed (Rosemount)",
-      "panels": {"main": {"band": [180, 690]}},
-      "axes": {"oat": {"dir": "Y", "pick": "left", "band": [180, 690], "vals": [-100, 80], "unit": "°C"},
-               "kias": {"dir": "Y", "pick": "right", "band": [180, 370], "vals": [80, 160], "unit": "KIAS"}}},
-    "3-17s1": {"pdf": "d1", "page": 121, "title": "Fig 3-17 sheet 1 · Max effort take-off / obstacle speeds",
-      "panels": {"main": {"band": [180, 665]}},
-      "axes": {"gw": {"dir": "X", "pick": "lower", "band": [100, 560], "vals": [80, 180], "unit": "×1000 lb"},
-               "kias": {"dir": "Y", "pick": "left", "band": [180, 665], "vals": [60, 140], "unit": "KIAS"}}},
-    "3-17s2": {"pdf": "d1", "page": 122, "title": "Fig 3-17 sheet 2 · Max effort speeds (Rosemount)",
-      "panels": {"main": {"band": [180, 665]}},
-      "axes": {"gw": {"dir": "X", "pick": "lower", "band": [60, 560], "vals": [80, 180], "unit": "×1000 lb"},
-               "kias": {"dir": "Y", "pick": "left", "band": [180, 665], "vals": [60, 140], "unit": "KIAS"}}},
-    "3-18s1": {"pdf": "d1", "page": 123, "title": "Fig 3-18 sheet 1 · Vmcg, one engine inoperative",
-      "panels": {"top": {"band": [175, 400]}, "bot": {"band": [430, 665]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [100, 560], "vals": [-60, 80], "unit": "°C"},
-               "oat_bot": {"dir": "X", "pick": "lower", "band": [100, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"},
-               "kias_bot": {"dir": "Y", "pick": "left", "band": [430, 665], "vals": [50, 110], "unit": "KIAS"}}},
-    "3-18s2": {"pdf": "d1", "page": 124, "title": "Fig 3-18 sheet 2 · Vmcg, one engine inoperative (Rosemount)",
-      "panels": {"top": {"band": [175, 400]}, "bot": {"band": [430, 665]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [60, 560], "vals": [-60, 80], "unit": "°C"},
-               "oat_bot": {"dir": "X", "pick": "lower", "band": [60, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"},
-               "kias_bot": {"dir": "Y", "pick": "left", "band": [430, 665], "vals": [50, 110], "unit": "KIAS"}}},
-    "3-19s1": {"pdf": "d1", "page": 125, "title": "Fig 3-19 sheet 1 · Vmca in ground effect",
-      "panels": {"top": {"band": [175, 400]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [100, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"}}},
-    "3-19s2": {"pdf": "d1", "page": 126, "title": "Fig 3-19 sheet 2 · Vmca in ground effect (Rosemount)",
-      "panels": {"top": {"band": [175, 400]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [60, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"}}},
-    "3-20s1": {"pdf": "d1", "page": 127, "title": "Fig 3-20 sheet 1 · Vmca out of ground effect",
-      "panels": {"top": {"band": [175, 400]}, "bot": {"band": [430, 665]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [100, 560], "vals": [-60, 80], "unit": "°C"},
-               "oat_bot": {"dir": "X", "pick": "lower", "band": [100, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"},
-               "kias_bot": {"dir": "Y", "pick": "left", "band": [430, 665], "vals": [80, 180], "unit": "KIAS"}}},
-    "3-20s2": {"pdf": "d1", "page": 128, "title": "Fig 3-20 sheet 2 · Vmca out of ground effect (Rosemount)",
-      "panels": {"top": {"band": [175, 400]}, "bot": {"band": [430, 665]}},
-      "axes": {"oat_top": {"dir": "X", "pick": "upper", "band": [60, 560], "vals": [-60, 80], "unit": "°C"},
-               "oat_bot": {"dir": "X", "pick": "lower", "band": [60, 560], "vals": [-60, 80], "unit": "°C"},
-               "kias_top": {"dir": "Y", "pick": "left", "band": [175, 400], "vals": [70, 130], "unit": "KIAS"},
-               "kias_bot": {"dir": "Y", "pick": "left", "band": [430, 665], "vals": [80, 180], "unit": "KIAS"}}}
+ "_doc": "Geometry of the manual charts used to draw the reading path in the app. Each figure: pdf page, panels (located by a y band), axes (fitted from the printed tick labels: dir Y = vertical axis, pick left/right group; dir X = horizontal axis, pick upper/lower group; vals = tick value range; band = perpendicular range). Each workbook table: which figure/panel, the axis of its incoming value (in) and outgoing value (out) - 'page' means the workbook already works in page coordinates - plus entry/exit sides and labels.",
+ "figures": {
+  "3-6s1": {
+   "pdf": "d1",
+   "page": 88,
+   "title": "Figure 3-6 (Sheet 1) · Take-Off Engine Settings",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tit": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      530,
+      680
+     ],
+     "vals": [
+      800,
+      1100
+     ],
+     "unit": "°C TIT"
+    },
+    "hpack": {
+     "dir": "Y",
+     "labels": {
+      "OFF": 0,
+      "ON": 1
+     },
+     "box": [
+      60,
+      490,
+      90,
+      530
+     ],
+     "unit": ""
+    },
+    "torque": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      6,
+      20
+     ],
+     "unit": "×1000 in-lb"
+    }
+   },
+   "entryUnit": "°C OAT"
   },
-  "templates": {
-    "speedPA": {"panel": "main", "in": {"dir": "y", "axis": "oat"}, "out": {"dir": "x", "axis": "page"}, "enter": "left", "param": "PA {v1000} ft"},
-    "speedGW": {"panel": "main", "in": {"dir": "x", "axis": "page"}, "out": {"dir": "y", "axis": "kias"}, "exit": "right", "param": "{v} ×1000 lb"},
-    "me": {"panel": "main", "in": {"dir": "x", "axis": "gw"}, "out": {"dir": "y", "axis": "kias"}, "enter": "bottom", "exit": "left", "paramMap": {"0": "TAKE-OFF", "1": "OBSTACLE"}},
-    "vmcTop": {"panel": "top", "in": {"dir": "x", "axis": "oat_top"}, "out": {"dir": "y", "axis": "kias_top"}, "enter": "bottom", "exit": "left", "param": "PA {v1000} ft"},
-    "vmcBot": {"panel": "bot", "in": {"dir": "x", "axis": "oat_bot"}, "out": {"dir": "y", "axis": "kias_bot"}, "enter": "bottom", "exit": "left", "param": "PA {v1000} ft"}
+  "3-6s3": {
+   "pdf": "d1",
+   "page": 90,
+   "title": "Figure 3-6 (Sheet 3) · Take-Off Engine Settings",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tit": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      530,
+      680
+     ],
+     "vals": [
+      800,
+      1100
+     ],
+     "unit": "°C TIT"
+    },
+    "hpack": {
+     "dir": "Y",
+     "labels": {
+      "OFF": 0,
+      "ON": 1
+     },
+     "box": [
+      60,
+      490,
+      90,
+      530
+     ],
+     "unit": ""
+    },
+    "torque": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      6,
+      20
+     ],
+     "unit": "×1000 in-lb"
+    }
+   },
+   "entryUnit": "°C OAT"
   },
-  "tables": {
-    "T3-14s1_PA": ["3-14s1", "speedPA"], "T3-14s1_GW": ["3-14s1", "speedGW"],
-    "T3-14s2_PA": ["3-14s2", "speedPA"], "T3-14s2_GW": ["3-14s2", "speedGW"],
-    "T3-15s1_PA": ["3-15s1", "speedPA"], "T3-15s1_GW": ["3-15s1", "speedGW"],
-    "T3-15s2_PA": ["3-15s2", "speedPA"], "T3-15s2_GW": ["3-15s2", "speedGW"],
-    "T3-16s1_PA": ["3-16s1", "speedPA"], "T3-16s1_GW": ["3-16s1", "speedGW"],
-    "T3-16s2_PA": ["3-16s2", "speedPA"], "T3-16s2_GW": ["3-16s2", "speedGW"],
-    "T3-17s1": ["3-17s1", "me"], "T3-17s2": ["3-17s2", "me"],
-    "T3-18s1_noNWS": ["3-18s1", "vmcTop"], "T3-18s1_NWS": ["3-18s1", "vmcBot"],
-    "T3-18s2_noNWS": ["3-18s2", "vmcTop"], "T3-18s2_NWS": ["3-18s2", "vmcBot"],
-    "T3-19s1_1eng": ["3-19s1", "vmcTop"], "T3-19s2_1eng": ["3-19s2", "vmcTop"],
-    "T3-20s1_1eng": ["3-20s1", "vmcTop"], "T3-20s1_2eng": ["3-20s1", "vmcBot"],
-    "T3-20s2_1eng": ["3-20s2", "vmcTop"], "T3-20s2_2eng": ["3-20s2", "vmcBot"]
+  "3-6s2": {
+   "pdf": "d1",
+   "page": 89,
+   "title": "Figure 3-6 (Sheet 2) · Take-Off Engine Settings",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "X",
+     "pts": [
+      [
+       -100,
+       104
+      ],
+      [
+       -80,
+       140
+      ],
+      [
+       -60,
+       176
+      ],
+      [
+       -40,
+       212
+      ],
+      [
+       0,
+       285
+      ]
+     ],
+     "unit": "°C"
+    },
+    "tit": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      380
+     ],
+     "vals": [
+      1000,
+      1100
+     ],
+     "unit": "°C TIT"
+    }
+   }
+  },
+  "3-6s4": {
+   "pdf": "d1",
+   "page": 91,
+   "title": "Figure 3-6 (Sheet 4) · Take-Off Engine Settings",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "X",
+     "pts": [
+      [
+       -100,
+       101
+      ],
+      [
+       -80,
+       137
+      ],
+      [
+       -60,
+       173
+      ],
+      [
+       -40,
+       209
+      ],
+      [
+       0,
+       281
+      ]
+     ],
+     "unit": "°C"
+    },
+    "tit": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      380
+     ],
+     "vals": [
+      1000,
+      1100
+     ],
+     "unit": "°C TIT"
+    }
+   }
+  },
+  "3-8s1": {
+   "pdf": "d1",
+   "page": 93,
+   "title": "Figure 3-8 (Sheet 1) · Take-Off Factor, Normal Bleed",
+   "panels": {
+    "main": {
+     "band": [
+      175,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      405
+     ],
+     "vals": [
+      -100,
+      40
+     ],
+     "unit": "°C"
+    },
+    "tit": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      405,
+      510
+     ],
+     "vals": [
+      800,
+      1100
+     ],
+     "unit": "°C TIT"
+    },
+    "eng": {
+     "dir": "Y",
+     "pts": [
+      [
+       100,
+       520.0
+      ],
+      [
+       95,
+       550.6
+      ]
+     ],
+     "unit": "% engines"
+    },
+    "hpack": {
+     "dir": "Y",
+     "labels": {
+      "OFF": 0,
+      "ON": 1
+     },
+     "box": [
+      100,
+      570,
+      130,
+      620
+     ],
+     "unit": ""
+    },
+    "gen": {
+     "dir": "Y",
+     "pts": [
+      [
+       0,
+       641.8
+      ],
+      [
+       1,
+       671.9
+      ]
+     ],
+     "unit": ""
+    }
+   },
+   "exitUnit": "TOF"
+  },
+  "3-8s2": {
+   "pdf": "d1",
+   "page": 94,
+   "title": "Figure 3-8 (Sheet 2) · Take-Off Factor, Normal Bleed",
+   "panels": {
+    "main": {
+     "band": [
+      175,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      372
+     ],
+     "vals": [
+      -20,
+      80
+     ],
+     "unit": "°C"
+    },
+    "tit": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      372,
+      490
+     ],
+     "vals": [
+      800,
+      1100
+     ],
+     "unit": "°C TIT"
+    },
+    "eng": {
+     "dir": "Y",
+     "pts": [
+      [
+       100,
+       498.0
+      ],
+      [
+       95,
+       532.6
+      ]
+     ],
+     "unit": "% engines"
+    },
+    "hpack": {
+     "dir": "Y",
+     "labels": {
+      "OFF": 0,
+      "ON": 1
+     },
+     "box": [
+      65,
+      560,
+      95,
+      610
+     ],
+     "unit": ""
+    },
+    "gen": {
+     "dir": "Y",
+     "pts": [
+      [
+       0,
+       637.2
+      ],
+      [
+       1,
+       673.0
+      ]
+     ],
+     "unit": ""
+    }
+   },
+   "exitUnit": "TOF"
+  },
+  "3-12": {
+   "pdf": "d1",
+   "page": 100,
+   "title": "Figure 3-12 · Maximum Recommended Crosswind for Take-Off",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "xw": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      670
+     ],
+     "vals": [
+      0,
+      40
+     ],
+     "unit": "kt"
+    }
+   }
+  },
+  "9-2": {
+   "pdf": "d2",
+   "page": 284,
+   "title": "Figure 9-2 · Maximum Recommended Crosswind for Landing",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "xw": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      670
+     ],
+     "vals": [
+      0,
+      40
+     ],
+     "unit": "kt"
+    }
+   }
+  },
+  "3-13As1": {
+   "pdf": "d1",
+   "page": 101,
+   "title": "Figure 3-13A (Sheet 1) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      -2,
+      10
+     ],
+     "unit": "TOF"
+    },
+    "rf": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      14
+     ],
+     "unit": "refusal factor"
+    }
+   }
+  },
+  "3-13As2": {
+   "pdf": "d1",
+   "page": 102,
+   "title": "Figure 3-13A (Sheet 2) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "rf": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      14
+     ],
+     "unit": "refusal factor"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      470
+     ],
+     "vals": [
+      100,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13As3": {
+   "pdf": "d1",
+   "page": 103,
+   "title": "Figure 3-13A (Sheet 3) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "flaps": {
+     "dir": "X",
+     "row": 658.7,
+     "win": [
+      110,
+      180
+     ],
+     "unit": "% flaps",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "row": 658.7,
+     "win": [
+      190,
+      265
+     ],
+     "unit": "psi",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 658.7,
+     "win": [
+      275,
+      395
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 658.7,
+     "win": [
+      410,
+      535
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "3-13As4": {
+   "pdf": "d1",
+   "page": 104,
+   "title": "Figure 3-13A (Sheet 4) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "wind": {
+     "dir": "X",
+     "row": 653.4,
+     "win": [
+      80,
+      245
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 653.4,
+     "win": [
+      262,
+      392
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "YES": 0,
+      "NO": 1
+     },
+     "box": [
+      400,
+      640,
+      500,
+      665
+     ],
+     "unit": ""
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "3-13As5": {
+   "pdf": "d1",
+   "page": 105,
+   "title": "Figure 3-13A (Sheet 5) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13As6": {
+   "pdf": "d1",
+   "page": 106,
+   "title": "Figure 3-13A (Sheet 6) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13As7": {
+   "pdf": "d1",
+   "page": 107,
+   "title": "Figure 3-13A (Sheet 7) · Refusal Speed and Critical Engine Failure Speed",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13Bs1": {
+   "pdf": "d1",
+   "page": 108,
+   "title": "Figure 3-13B (Sheet 1) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      -2,
+      10
+     ],
+     "unit": "TOF"
+    },
+    "rf": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      14
+     ],
+     "unit": "refusal factor"
+    }
+   }
+  },
+  "3-13Bs2": {
+   "pdf": "d1",
+   "page": 109,
+   "title": "Figure 3-13B (Sheet 2) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "rf": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      14
+     ],
+     "unit": "refusal factor"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      470
+     ],
+     "vals": [
+      100,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13Bs3": {
+   "pdf": "d1",
+   "page": 110,
+   "title": "Figure 3-13B (Sheet 3) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "flaps": {
+     "dir": "X",
+     "row": 658.1,
+     "win": [
+      78,
+      148
+     ],
+     "unit": "% flaps",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "row": 658.1,
+     "win": [
+      158,
+      230
+     ],
+     "unit": "psi",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 658.1,
+     "win": [
+      240,
+      362
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 658.1,
+     "win": [
+      375,
+      500
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "3-13Bs4": {
+   "pdf": "d1",
+   "page": 111,
+   "title": "Figure 3-13B (Sheet 4) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "wind": {
+     "dir": "X",
+     "row": 653.4,
+     "win": [
+      115,
+      280
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 653.4,
+     "win": [
+      297,
+      427
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "YES": 0,
+      "NO": 1
+     },
+     "box": [
+      440,
+      640,
+      540,
+      665
+     ],
+     "unit": ""
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "3-13Bs5": {
+   "pdf": "d1",
+   "page": 112,
+   "title": "Figure 3-13B (Sheet 5) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13Bs6": {
+   "pdf": "d1",
+   "page": 113,
+   "title": "Figure 3-13B (Sheet 6) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-13Bs7": {
+   "pdf": "d1",
+   "page": 114,
+   "title": "Figure 3-13B (Sheet 7) · Refusal Speed and Critical Engine Failure Speed (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "k0": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    },
+    "k": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      40,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-33s1": {
+   "pdf": "d1",
+   "page": 153,
+   "title": "Figure 3-33 (Sheet 1) · Critical Field Length – Balanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-35s1": {
+   "pdf": "d1",
+   "page": 164,
+   "title": "Figure 3-35 (Sheet 1) · Minimum Field Length for Maximum Effort Take-Off, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-36s1": {
+   "pdf": "d1",
+   "page": 167,
+   "title": "Figure 3-36 (Sheet 1) · Minimum Field Length for Three Engine Take-Off, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-37s1": {
+   "pdf": "d1",
+   "page": 169,
+   "title": "Figure 3-37 (Sheet 1) · Take-Off Distance on Four Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-38s1": {
+   "pdf": "d1",
+   "page": 174,
+   "title": "Figure 3-38 (Sheet 1) · Maximum Effort Take-Off Distance on Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-39s1": {
+   "pdf": "d1",
+   "page": 178,
+   "title": "Figure 3-39 (Sheet 1) · Take-Off Distance on Three Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      0,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-33s2": {
+   "pdf": "d1",
+   "page": 154,
+   "title": "Figure 3-33 (Sheet 2) · Critical Field Length – Balanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "drag": {
+     "dir": "X",
+     "row": 652.7,
+     "win": [
+      70,
+      215
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 652.7,
+     "win": [
+      230,
+      345
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "slope": {
+     "dir": "X",
+     "row": 652.7,
+     "win": [
+      355,
+      500
+     ],
+     "unit": "%",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-33s3": {
+   "pdf": "d1",
+   "page": 155,
+   "title": "Figure 3-33 (Sheet 3) · Critical Field Length – Balanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "wind": {
+     "dir": "X",
+     "row": 651.6,
+     "win": [
+      105,
+      290
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "flaps": {
+     "dir": "X",
+     "row": 651.6,
+     "win": [
+      315,
+      415
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "row": 651.6,
+     "win": [
+      430,
+      545
+     ],
+     "unit": "psi",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-33s4": {
+   "pdf": "d1",
+   "page": 156,
+   "title": "Figure 3-33 (Sheet 4) · Critical Field Length – Balanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "YES": 0,
+      "NO": 1
+     },
+     "box": [
+      70,
+      640,
+      190,
+      660
+     ],
+     "unit": ""
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 651.4,
+     "win": [
+      200,
+      345
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 651.4,
+     "win": [
+      360,
+      505
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-34s1": {
+   "pdf": "d1",
+   "page": 157,
+   "title": "Figure 3-34 (Sheet 1) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      6
+     ],
+     "unit": "TOF"
+    },
+    "un": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      10,
+      90
+     ],
+     "unit": "unbalanced number"
+    }
+   }
+  },
+  "3-34s3": {
+   "pdf": "d1",
+   "page": 159,
+   "title": "Figure 3-34 (Sheet 3) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -2,
+      7
+     ],
+     "unit": "TOF"
+    },
+    "un": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      20,
+      60
+     ],
+     "unit": "unbalanced number"
+    }
+   }
+  },
+  "3-34s2": {
+   "pdf": "d1",
+   "page": 158,
+   "title": "Figure 3-34 (Sheet 2) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "un": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      10,
+      90
+     ],
+     "unit": "unbalanced number"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      2,
+      8
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-34s4": {
+   "pdf": "d1",
+   "page": 160,
+   "title": "Figure 3-34 (Sheet 4) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "un": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      20,
+      60
+     ],
+     "unit": "unbalanced number"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      680
+     ],
+     "vals": [
+      2,
+      5
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "3-34s5": {
+   "pdf": "d1",
+   "page": 161,
+   "title": "Figure 3-34 (Sheet 5) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "dvto": {
+     "dir": "X",
+     "row": 643.6,
+     "win": [
+      110,
+      240
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 643.6,
+     "win": [
+      250,
+      375
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "flaps": {
+     "dir": "X",
+     "row": 643.6,
+     "win": [
+      390,
+      460
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "row": 643.6,
+     "win": [
+      470,
+      550
+     ],
+     "unit": "psi",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-34s6": {
+   "pdf": "d1",
+   "page": 162,
+   "title": "Figure 3-34 (Sheet 6) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 649.2,
+     "win": [
+      65,
+      270
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 649.2,
+     "win": [
+      300,
+      505
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-34s7": {
+   "pdf": "d1",
+   "page": 163,
+   "title": "Figure 3-34 (Sheet 7) · Critical Field Length – Unbalanced Field Length",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "ON": 0,
+      "OFF": 1
+     },
+     "box": [
+      105,
+      635,
+      190,
+      650
+     ],
+     "unit": ""
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 642.4,
+     "win": [
+      200,
+      395
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 642.4,
+     "win": [
+      405,
+      545
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-35p165": {
+   "pdf": "d1",
+   "page": 165,
+   "title": "Figure 3-35 (Sheet 2) · Minimum Field Length for Maximum Effort Take-Off, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 653.5,
+     "win": [
+      120,
+      250
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 653.5,
+     "win": [
+      262,
+      392
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 653.5,
+     "win": [
+      405,
+      535
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-35p166": {
+   "pdf": "d1",
+   "page": 166,
+   "title": "Figure 3-35 (Sheet 3) · Minimum Field Length for Maximum Effort Take-Off, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "brake": {
+     "dir": "X",
+     "row": 650.7,
+     "win": [
+      75,
+      150
+     ],
+     "unit": "psi",
+     "baseline": true
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 650.7,
+     "win": [
+      162,
+      235
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 650.7,
+     "win": [
+      250,
+      352
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 650.7,
+     "win": [
+      368,
+      500
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-36p168": {
+   "pdf": "d1",
+   "page": 168,
+   "title": "Figure 3-36 (Sheet 2) · Minimum Field Length for Three Engine Take-Off, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 636.6,
+     "win": [
+      70,
+      145
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 636.6,
+     "win": [
+      155,
+      285
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 636.6,
+     "win": [
+      298,
+      425
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 636.6,
+     "win": [
+      440,
+      505
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-37p170": {
+   "pdf": "d1",
+   "page": 170,
+   "title": "Figure 3-37 (Sheet 2) · Take-Off Distance on Four Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 652.9,
+     "win": [
+      75,
+      255
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "rsc": {
+     "dir": "X",
+     "row": 652.9,
+     "win": [
+      280,
+      380
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 652.9,
+     "win": [
+      400,
+      500
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-37p171": {
+   "pdf": "d1",
+   "page": 171,
+   "title": "Figure 3-37 (Sheet 3) · Take-Off Distance on Four Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "flaps": {
+     "dir": "X",
+     "row": 660.2,
+     "win": [
+      115,
+      175
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 660.2,
+     "win": [
+      185,
+      420
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 660.2,
+     "win": [
+      430,
+      535
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-37p172": {
+   "pdf": "d1",
+   "page": 172,
+   "title": "Figure 3-37 (Sheet 4) · Take-Off Distance on Four Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "height": {
+     "dir": "X",
+     "row": 658.6,
+     "win": [
+      80,
+      140
+     ],
+     "unit": "ft",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 658.6,
+     "win": [
+      150,
+      385
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 658.6,
+     "win": [
+      395,
+      495
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-38p175": {
+   "pdf": "d1",
+   "page": 175,
+   "title": "Figure 3-38 (Sheet 2) · Maximum Effort Take-Off Distance on Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 645.5,
+     "win": [
+      105,
+      255
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 645.5,
+     "win": [
+      275,
+      425
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 645.5,
+     "win": [
+      445,
+      525
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-38p176": {
+   "pdf": "d1",
+   "page": 176,
+   "title": "Figure 3-38 (Sheet 3) · Maximum Effort Take-Off Distance on Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "rsc": {
+     "dir": "X",
+     "row": 658.0,
+     "win": [
+      80,
+      215
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 658.0,
+     "win": [
+      265,
+      495
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-38p177": {
+   "pdf": "d1",
+   "page": 177,
+   "title": "Figure 3-38 (Sheet 4) · Maximum Effort Take-Off Distance on Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "height": {
+     "dir": "X",
+     "row": 660.1,
+     "win": [
+      105,
+      190
+     ],
+     "unit": "ft",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 660.1,
+     "win": [
+      210,
+      362
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 660.1,
+     "win": [
+      385,
+      535
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-39p179": {
+   "pdf": "d1",
+   "page": 179,
+   "title": "Figure 3-39 (Sheet 2) · Take-Off Distance on Three Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "slope": {
+     "dir": "X",
+     "row": 649.0,
+     "win": [
+      110,
+      222
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "dvto": {
+     "dir": "X",
+     "row": 649.0,
+     "win": [
+      232,
+      295
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 649.0,
+     "win": [
+      302,
+      412
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 649.0,
+     "win": [
+      422,
+      532
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-39p180": {
+   "pdf": "d1",
+   "page": 180,
+   "title": "Figure 3-39 (Sheet 3) · Take-Off Distance on Three Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "height": {
+     "dir": "X",
+     "row": 658.2,
+     "win": [
+      72,
+      185
+     ],
+     "unit": "ft",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 658.2,
+     "win": [
+      190,
+      400
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 658.2,
+     "win": [
+      408,
+      500
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-40As1": {
+   "pdf": "d1",
+   "page": 181,
+   "title": "Figure 3-40A (Sheet 1) · Acceleration Check Time, Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      515
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "time": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      640
+     ],
+     "vals": [
+      100,
+      150
+     ],
+     "unit": "s"
+    }
+   }
+  },
+  "3-40As2": {
+   "pdf": "d1",
+   "page": 182,
+   "title": "Figure 3-40A (Sheet 2) · Acceleration Check Time, Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "wind": {
+     "dir": "X",
+     "row": 664.7,
+     "win": [
+      80,
+      182
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "slope": {
+     "dir": "X",
+     "row": 664.7,
+     "win": [
+      188,
+      287
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "smoe": {
+     "dir": "X",
+     "pts": [
+      [
+       0.9,
+       300
+      ],
+      [
+       1.0,
+       321.5
+      ],
+      [
+       1.1,
+       343
+      ],
+      [
+       1.2,
+       364
+      ],
+      [
+       1.3,
+       385
+      ]
+     ],
+     "unit": ""
+    },
+    "drag": {
+     "dir": "X",
+     "row": 664.7,
+     "win": [
+      398,
+      500
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "s",
+   "exitUnit": "s"
+  },
+  "3-40Bs1": {
+   "pdf": "d1",
+   "page": 183,
+   "title": "Figure 3-40B (Sheet 1) · Acceleration Check Time, Four Engines, 50 Percent Flaps (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      515
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "time": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      640
+     ],
+     "vals": [
+      100,
+      150
+     ],
+     "unit": "s"
+    }
+   }
+  },
+  "3-40Bs2": {
+   "pdf": "d1",
+   "page": 184,
+   "title": "Figure 3-40B (Sheet 2) · Acceleration Check Time, Four Engines, 50 Percent Flaps (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "wind": {
+     "dir": "X",
+     "row": 663.0,
+     "win": [
+      80,
+      182
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "slope": {
+     "dir": "X",
+     "row": 663.0,
+     "win": [
+      188,
+      287
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "smoe": {
+     "dir": "X",
+     "pts": [
+      [
+       0.9,
+       300
+      ],
+      [
+       1.0,
+       321
+      ],
+      [
+       1.1,
+       342.5
+      ],
+      [
+       1.2,
+       363
+      ],
+      [
+       1.3,
+       384
+      ]
+     ],
+     "unit": ""
+    },
+    "drag": {
+     "dir": "X",
+     "row": 663.0,
+     "win": [
+      398,
+      500
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "s",
+   "exitUnit": "s"
+  },
+  "3-44": {
+   "pdf": "d1",
+   "page": 193,
+   "title": "Figure 3-44 · Climb-Out Factor, Four Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      660
+     ],
+     "vals": [
+      -2,
+      8
+     ],
+     "unit": "TOF"
+    },
+    "cof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      40,
+      220
+     ],
+     "unit": "COF"
+    }
+   }
+  },
+  "3-51": {
+   "pdf": "d1",
+   "page": 206,
+   "title": "Figure 3-51 · Climb-Out Factor, Three Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tof": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      650
+     ],
+     "vals": [
+      -1,
+      6
+     ],
+     "unit": "TOF"
+    },
+    "cof": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      60,
+      220
+     ],
+     "unit": "COF"
+    }
+   }
+  },
+  "3-55s1": {
+   "pdf": "d1",
+   "page": 213,
+   "title": "Figure 3-55 (Sheet 1) · Climb Gradient Four Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      8000
+     ],
+     "unit": "ft"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      220,
+      630
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-55s2": {
+   "pdf": "d1",
+   "page": 214,
+   "title": "Figure 3-55 (Sheet 2) · Climb Gradient Four Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      220,
+      630
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-55s3": {
+   "pdf": "d1",
+   "page": 215,
+   "title": "Figure 3-55 (Sheet 3) · Climb Gradient Four Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      220,
+      650
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-56s1": {
+   "pdf": "d1",
+   "page": 216,
+   "title": "Figure 3-56 (Sheet 1) · Climb Gradient Four Engine Maximum Effort",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      8000
+     ],
+     "unit": "ft"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      210,
+      630
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-56s2": {
+   "pdf": "d1",
+   "page": 217,
+   "title": "Figure 3-56 (Sheet 2) · Climb Gradient Four Engine Maximum Effort",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      210,
+      615
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-56s3": {
+   "pdf": "d1",
+   "page": 218,
+   "title": "Figure 3-56 (Sheet 3) · Climb Gradient Four Engine Maximum Effort",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      210,
+      635
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-58s1": {
+   "pdf": "d1",
+   "page": 222,
+   "title": "Figure 3-58 (Sheet 1) · Climb Gradient Three Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pts": [
+      [
+       0,
+       93.84
+      ],
+      [
+       500,
+       178.61
+      ],
+      [
+       1000,
+       263.37
+      ],
+      [
+       1500,
+       348.12
+      ],
+      [
+       2000,
+       432.88
+      ],
+      [
+       2500,
+       517.63
+      ]
+     ],
+     "unit": "ft"
+    },
+    "y": {
+     "dir": "Y",
+     "pts": [
+      [
+       0,
+       628.17
+      ],
+      [
+       500,
+       445.15
+      ],
+      [
+       1000,
+       262.14
+      ]
+     ],
+     "unit": "ft/NM"
+    }
+   },
+   "offset": [
+    90,
+    216
+   ]
+  },
+  "3-58s2": {
+   "pdf": "d1",
+   "page": 223,
+   "title": "Figure 3-58 (Sheet 2) · Climb Gradient Three Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      8000
+     ],
+     "unit": "ft"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      250,
+      640
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-58s3": {
+   "pdf": "d1",
+   "page": 224,
+   "title": "Figure 3-58 (Sheet 3) · Climb Gradient Three Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      230,
+      640
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "3-58s4": {
+   "pdf": "d1",
+   "page": 225,
+   "title": "Figure 3-58 (Sheet 4) · Climb Gradient Three Engine",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "x": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    },
+    "y": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      230,
+      645
+     ],
+     "vals": [
+      0,
+      1000
+     ],
+     "unit": "ft/NM"
+    }
+   }
+  },
+  "4-7As1": {
+   "pdf": "d1",
+   "page": 239,
+   "title": "Figure 4-7A (Sheet 1) · Climb Speed, 4 Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "pa": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -5,
+      45
+     ],
+     "unit": "×1000 ft PA"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      650
+     ],
+     "vals": [
+      110,
+      200
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "4-7Bs1": {
+   "pdf": "d1",
+   "page": 241,
+   "title": "Figure 4-7B (Sheet 1) · Climb Speed, 4 Engines (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "pa": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -5,
+      45
+     ],
+     "unit": "×1000 ft PA"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      650
+     ],
+     "vals": [
+      110,
+      200
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "4-7As2": {
+   "pdf": "d1",
+   "page": 240,
+   "title": "Figure 4-7A (Sheet 2) · Climb Speed, 4 Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tdev": {
+     "dir": "X",
+     "row": 634.0,
+     "win": [
+      95,
+      215
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "tit": {
+     "dir": "X",
+     "row": 634.0,
+     "win": [
+      225,
+      285
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "eng": {
+     "dir": "X",
+     "row": 634.0,
+     "win": [
+      315,
+      372
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 634.0,
+     "win": [
+      405,
+      485
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "4-7Bs2": {
+   "pdf": "d1",
+   "page": 242,
+   "title": "Figure 4-7B (Sheet 2) · Climb Speed, 4 Engines (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tdev": {
+     "dir": "X",
+     "row": 634.8,
+     "win": [
+      99,
+      220
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "tit": {
+     "dir": "X",
+     "row": 634.8,
+     "win": [
+      230,
+      290
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "eng": {
+     "dir": "X",
+     "row": 634.8,
+     "win": [
+      320,
+      376
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 634.8,
+     "win": [
+      410,
+      490
+     ],
+     "unit": "",
+     "baseline": true
+    }
+   },
+   "entryUnit": "KIAS",
+   "exitUnit": "KIAS"
+  },
+  "4-15As1": {
+   "pdf": "d2",
+   "page": 3,
+   "title": "Figure 4-15A · Climb Speed, 3 Engines",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "pa": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -5,
+      40
+     ],
+     "unit": "×1000 ft PA"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      650
+     ],
+     "vals": [
+      110,
+      190
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "4-15Bs1": {
+   "pdf": "d2",
+   "page": 5,
+   "title": "Figure 4-15B · Climb Speed, 3 Engines (Rosemount)",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "pa": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      -5,
+      40
+     ],
+     "unit": "×1000 ft PA"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      650
+     ],
+     "vals": [
+      110,
+      190
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "5-144": {
+   "pdf": "d2",
+   "page": 179,
+   "title": "Figure 5-144 · Service Ceiling on 3 or 2 Engines, Normal Bleed, Asymmetric Power",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      680
+     ]
+    }
+   },
+   "axes": {
+    "tdev": {
+     "dir": "Y",
+     "pts": [
+      [
+       50,
+       552.26
+      ],
+      [
+       0,
+       588.15
+      ],
+      [
+       -50,
+       624.08
+      ],
+      [
+       -100,
+       659.63
+      ]
+     ],
+     "unit": "°C dev"
+    },
+    "drag": {
+     "dir": "Y",
+     "pts": [
+      [
+       50,
+       462.99
+      ],
+      [
+       25,
+       480.79
+      ],
+      [
+       0,
+       498.56
+      ],
+      [
+       -25,
+       516.68
+      ]
+     ],
+     "unit": ""
+    },
+    "pa": {
+     "dir": "Y",
+     "pts": [
+      [
+       35,
+       194.54
+      ],
+      [
+       0,
+       444.86
+      ]
+     ],
+     "unit": "×1000 ft"
+    }
+   },
+   "offset": [
+    90,
+    216
+   ],
+   "entryUnit": "×1000 lb"
+  },
+  "9-3s1": {
+   "pdf": "d2",
+   "page": 285,
+   "title": "Figure 9-3 (Sheet 1) · Threshold Speed, Flight Idle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "9-3s2": {
+   "pdf": "d2",
+   "page": 286,
+   "title": "Figure 9-3 (Sheet 2) · Threshold Speed, Flight Idle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "9-4s1": {
+   "pdf": "d2",
+   "page": 287,
+   "title": "Figure 9-4 (Sheet 1) · Touchdown Speed, Flight Idle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "9-4s2": {
+   "pdf": "d2",
+   "page": 288,
+   "title": "Figure 9-4 (Sheet 2) · Touchdown Speed, Flight Idle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      170,
+      660
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "9-5s1": {
+   "pdf": "d2",
+   "page": 289,
+   "title": "Figure 9-5 (Sheet 1) · Landing Distance Over 50 Foot Obstacle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      2,
+      9
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "9-6s1": {
+   "pdf": "d2",
+   "page": 292,
+   "title": "Figure 9-6 (Sheet 1) · Landing Ground Roll",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      30,
+      590
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "d": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      170,
+      670
+     ],
+     "vals": [
+      1,
+      5
+     ],
+     "unit": "×1000 ft"
+    }
+   }
+  },
+  "9-5s2": {
+   "pdf": "d2",
+   "page": 290,
+   "title": "Figure 9-5 (Sheet 2) · Landing Distance Over 50 Foot Obstacle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tdev": {
+     "dir": "X",
+     "row": 629.6,
+     "win": [
+      78,
+      212
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 629.6,
+     "win": [
+      222,
+      332
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "pts": [
+      [
+       2030,
+       350.7
+      ],
+      [
+       3000,
+       374.7
+      ]
+     ],
+     "unit": "psi"
+    },
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "YES": 0,
+      "NO": 1
+     },
+     "box": [
+      390,
+      625,
+      432,
+      640
+     ],
+     "unit": ""
+    },
+    "dvtd": {
+     "dir": "X",
+     "row": 629.6,
+     "win": [
+      440,
+      500
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "9-5s3": {
+   "pdf": "d2",
+   "page": 291,
+   "title": "Figure 9-5 (Sheet 3) · Landing Distance Over 50 Foot Obstacle",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "engines": {
+     "dir": "X",
+     "pts": [
+      [
+       0,
+       128.2
+      ],
+      [
+       1,
+       147.5
+      ],
+      [
+       2,
+       168.4
+      ]
+     ],
+     "unit": ""
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 648.9,
+     "win": [
+      180,
+      258
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "slope": {
+     "dir": "X",
+     "row": 648.9,
+     "win": [
+      266,
+      362
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 648.9,
+     "win": [
+      370,
+      468
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "flaps": {
+     "dir": "X",
+     "row": 648.9,
+     "win": [
+      474,
+      530
+     ],
+     "unit": "%",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "9-6s2": {
+   "pdf": "d2",
+   "page": 293,
+   "title": "Figure 9-6 (Sheet 2) · Landing Ground Roll",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "tdev": {
+     "dir": "X",
+     "row": 624.8,
+     "win": [
+      105,
+      242
+     ],
+     "unit": "°C",
+     "baseline": true
+    },
+    "drag": {
+     "dir": "X",
+     "row": 624.8,
+     "win": [
+      252,
+      366
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "brake": {
+     "dir": "X",
+     "pts": [
+      [
+       2030,
+       385.4
+      ],
+      [
+       3000,
+       410.2
+      ]
+     ],
+     "unit": "psi"
+    },
+    "antiskid": {
+     "dir": "X",
+     "labels": {
+      "YES": 0,
+      "NO": 1
+     },
+     "box": [
+      425,
+      620,
+      470,
+      635
+     ],
+     "unit": ""
+    },
+    "dvtd": {
+     "dir": "X",
+     "row": 624.8,
+     "win": [
+      478,
+      540
+     ],
+     "unit": "kt",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "9-6s3": {
+   "pdf": "d2",
+   "page": 294,
+   "title": "Figure 9-6 (Sheet 3) · Landing Ground Roll",
+   "panels": {
+    "main": {
+     "band": [
+      170,
+      700
+     ]
+    }
+   },
+   "axes": {
+    "engines": {
+     "dir": "X",
+     "pts": [
+      [
+       0,
+       83.3
+      ],
+      [
+       1,
+       104.4
+      ],
+      [
+       2,
+       125.9
+      ]
+     ],
+     "unit": ""
+    },
+    "rcr": {
+     "dir": "X",
+     "row": 649.5,
+     "win": [
+      140,
+      220
+     ],
+     "unit": "",
+     "baseline": true
+    },
+    "slope": {
+     "dir": "X",
+     "row": 649.5,
+     "win": [
+      228,
+      328
+     ],
+     "unit": "%",
+     "baseline": true
+    },
+    "wind": {
+     "dir": "X",
+     "row": 649.5,
+     "win": [
+      336,
+      436
+     ],
+     "unit": "kt",
+     "baseline": true
+    },
+    "flaps": {
+     "dir": "X",
+     "row": 649.5,
+     "win": [
+      442,
+      502
+     ],
+     "unit": "%",
+     "baseline": true
+    }
+   },
+   "entryUnit": "×1000 ft",
+   "exitUnit": "×1000 ft"
+  },
+  "3-14s1": {
+   "pdf": "d1",
+   "page": 115,
+   "title": "Figure 3-14 (Sheet 1) · Rotation Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      130
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-14s2": {
+   "pdf": "d1",
+   "page": 116,
+   "title": "Figure 3-14 (Sheet 2) · Rotation Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      130
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-15s1": {
+   "pdf": "d1",
+   "page": 117,
+   "title": "Figure 3-15 (Sheet 1) · Take-Off Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      140
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-15s2": {
+   "pdf": "d1",
+   "page": 118,
+   "title": "Figure 3-15 (Sheet 2) · Take-Off Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      140
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-16s1": {
+   "pdf": "d1",
+   "page": 119,
+   "title": "Figure 3-16 (Sheet 1) · Obstacle Clearance Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      160
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-16s2": {
+   "pdf": "d1",
+   "page": 120,
+   "title": "Figure 3-16 (Sheet 2) · Obstacle Clearance Speed, Three and Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      690
+     ]
+    }
+   },
+   "axes": {
+    "oat": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      690
+     ],
+     "vals": [
+      -100,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "right",
+     "band": [
+      180,
+      370
+     ],
+     "vals": [
+      80,
+      160
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-17s1": {
+   "pdf": "d1",
+   "page": 121,
+   "title": "Figure 3-17 (Sheet 1) · Take-Off and Obstacle Clearance Speeds, Maximum Effort, Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      665
+     ],
+     "vals": [
+      60,
+      140
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-17s2": {
+   "pdf": "d1",
+   "page": 122,
+   "title": "Figure 3-17 (Sheet 2) · Take-Off and Obstacle Clearance Speeds, Maximum Effort, Four Engines, 50 Percent Flaps",
+   "panels": {
+    "main": {
+     "band": [
+      180,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "gw": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "×1000 lb"
+    },
+    "kias": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      180,
+      665
+     ],
+     "vals": [
+      60,
+      140
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-18s1": {
+   "pdf": "d1",
+   "page": 123,
+   "title": "Figure 3-18 (Sheet 1) · Ground Minimum Control Speed with One Engine Inoperative, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    },
+    "bot": {
+     "band": [
+      430,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "oat_bot": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    },
+    "kias_bot": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      430,
+      665
+     ],
+     "vals": [
+      50,
+      110
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-18s2": {
+   "pdf": "d1",
+   "page": 124,
+   "title": "Figure 3-18 (Sheet 2) · Ground Minimum Control Speed with One Engine Inoperative, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    },
+    "bot": {
+     "band": [
+      430,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "oat_bot": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    },
+    "kias_bot": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      430,
+      665
+     ],
+     "vals": [
+      50,
+      110
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-19s1": {
+   "pdf": "d1",
+   "page": 125,
+   "title": "Figure 3-19 (Sheet 1) · Air Minimum Control Speed in Ground Effect, Gear Down, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-19s2": {
+   "pdf": "d1",
+   "page": 126,
+   "title": "Figure 3-19 (Sheet 2) · Air Minimum Control Speed in Ground Effect, Gear Down, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-20s1": {
+   "pdf": "d1",
+   "page": 127,
+   "title": "Figure 3-20 (Sheet 1) · Air Minimum Control Speed Out of Ground Effect, Gear Down, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    },
+    "bot": {
+     "band": [
+      430,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "oat_bot": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      100,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    },
+    "kias_bot": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      430,
+      665
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
+  },
+  "3-20s2": {
+   "pdf": "d1",
+   "page": 128,
+   "title": "Figure 3-20 (Sheet 2) · Air Minimum Control Speed Out of Ground Effect, Gear Down, 50 Percent Flaps",
+   "panels": {
+    "top": {
+     "band": [
+      175,
+      400
+     ]
+    },
+    "bot": {
+     "band": [
+      430,
+      665
+     ]
+    }
+   },
+   "axes": {
+    "oat_top": {
+     "dir": "X",
+     "pick": "upper",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "oat_bot": {
+     "dir": "X",
+     "pick": "lower",
+     "band": [
+      60,
+      560
+     ],
+     "vals": [
+      -60,
+      80
+     ],
+     "unit": "°C"
+    },
+    "kias_top": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      175,
+      400
+     ],
+     "vals": [
+      70,
+      130
+     ],
+     "unit": "KIAS"
+    },
+    "kias_bot": {
+     "dir": "Y",
+     "pick": "left",
+     "band": [
+      430,
+      665
+     ],
+     "vals": [
+      80,
+      180
+     ],
+     "unit": "KIAS"
+    }
+   }
   }
+ },
+ "tables": {
+  "T3-6s1_TIT": {
+   "fig": "3-6s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "tit",
+   "param": "TIT {v} °C",
+   "enter": "bottom"
+  },
+  "T3-6s1_HPACK": {
+   "fig": "3-6s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "hpack",
+   "paramMap": {
+    "0": "H+ pack off",
+    "1": "H+ pack on"
+   }
+  },
+  "T3-6s1_PA": {
+   "fig": "3-6s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "torque"
+   },
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T3-6s3_TIT": {
+   "fig": "3-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "tit",
+   "param": "TIT {v} °C",
+   "enter": "bottom"
+  },
+  "T3-6s3_HPACK": {
+   "fig": "3-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "hpack",
+   "paramMap": {
+    "0": "H+ pack off",
+    "1": "H+ pack on"
+   }
+  },
+  "T3-6s3_PA": {
+   "fig": "3-6s3",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "torque"
+   },
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T3-6s2_TITLIM": {
+   "fig": "3-6s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "tit"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T3-6s4_TITLIM": {
+   "fig": "3-6s4",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "tit"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T3-8s1_PA": {
+   "fig": "3-8s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft"
+  },
+  "T3-8s1_TIT": {
+   "fig": "3-8s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "tit",
+   "param": "TIT {v} °C"
+  },
+  "T3-8s1_ENG": {
+   "fig": "3-8s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "eng",
+   "param": "{v} % engines"
+  },
+  "T3-8s1_HPACK": {
+   "fig": "3-8s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "hpack",
+   "paramMap": {
+    "0": "H+ pack off",
+    "1": "H+ pack on"
+   }
+  },
+  "T3-8s1_GEN": {
+   "fig": "3-8s1",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "gen",
+   "paramMap": {
+    "0": "40/60 KVA generators",
+    "1": "60/90 KVA generators"
+   },
+   "exit": "bottom"
+  },
+  "T3-8s2_PA": {
+   "fig": "3-8s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft"
+  },
+  "T3-8s2_TIT": {
+   "fig": "3-8s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "tit",
+   "param": "TIT {v} °C"
+  },
+  "T3-8s2_ENG": {
+   "fig": "3-8s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "eng",
+   "param": "{v} % engines"
+  },
+  "T3-8s2_HPACK": {
+   "fig": "3-8s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "hpack",
+   "paramMap": {
+    "0": "H+ pack off",
+    "1": "H+ pack on"
+   }
+  },
+  "T3-8s2_GEN": {
+   "fig": "3-8s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "gen",
+   "paramMap": {
+    "0": "40/60 KVA generators",
+    "1": "60/90 KVA generators"
+   },
+   "exit": "bottom"
+  },
+  "T3-12": {
+   "fig": "3-12",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "xw"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "RCR {v}"
+  },
+  "T9-2": {
+   "fig": "9-2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "xw"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "RCR {v}"
+  },
+  "T3-13As1_RWY": {
+   "fig": "3-13As1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "rf"
+   },
+   "enter": "left",
+   "exit": "bottom",
+   "param": "{v}k ft runway"
+  },
+  "T3-13As2_GW": {
+   "fig": "3-13As2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "rf"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-13As3_flaps": {
+   "fig": "3-13As3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %",
+   "enter": "left"
+  },
+  "T3-13As3_brake": {
+   "fig": "3-13As3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi"
+  },
+  "T3-13As3_drag": {
+   "fig": "3-13As3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T3-13As3_rsc": {
+   "fig": "3-13As3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}",
+   "exit": "right"
+  },
+  "T3-13As4_wind": {
+   "fig": "3-13As4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "enter": "left"
+  },
+  "T3-13As4_rcr": {
+   "fig": "3-13As4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T3-13As4_antiskid": {
+   "fig": "3-13As4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   },
+   "exit": "right"
+  },
+  "T3-13As5_SLOPE_RCR12": {
+   "fig": "3-13As5",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-13As6_SLOPE_RCR5": {
+   "fig": "3-13As6",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-13As7_SLOPE_RCR2": {
+   "fig": "3-13As7",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-13Bs1_RWY": {
+   "fig": "3-13Bs1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "rf"
+   },
+   "enter": "left",
+   "exit": "bottom",
+   "param": "{v}k ft runway"
+  },
+  "T3-13Bs2_GW": {
+   "fig": "3-13Bs2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "rf"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-13Bs3_flaps": {
+   "fig": "3-13Bs3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %",
+   "enter": "left"
+  },
+  "T3-13Bs3_brake": {
+   "fig": "3-13Bs3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi"
+  },
+  "T3-13Bs3_drag": {
+   "fig": "3-13Bs3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T3-13Bs3_rsc": {
+   "fig": "3-13Bs3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}",
+   "exit": "right"
+  },
+  "T3-13Bs4_wind": {
+   "fig": "3-13Bs4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "enter": "left"
+  },
+  "T3-13Bs4_rcr": {
+   "fig": "3-13Bs4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T3-13Bs4_antiskid": {
+   "fig": "3-13Bs4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   },
+   "exit": "right"
+  },
+  "T3-13Bs5_SLOPE_RCR12": {
+   "fig": "3-13Bs5",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-13Bs6_SLOPE_RCR5": {
+   "fig": "3-13Bs6",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-13Bs7_SLOPE_RCR2": {
+   "fig": "3-13Bs7",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "k0"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "k"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "slope {v} %"
+  },
+  "T3-33s1_GW": {
+   "fig": "3-33s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-35s1_GW": {
+   "fig": "3-35s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-36s1_GW": {
+   "fig": "3-36s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-37s1_GW": {
+   "fig": "3-37s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-38s1_GW": {
+   "fig": "3-38s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-39s1_GW": {
+   "fig": "3-39s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-33s2_drag": {
+   "fig": "3-33s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "enter": "left"
+  },
+  "T3-33s2_rcr": {
+   "fig": "3-33s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T3-33s2_slope": {
+   "fig": "3-33s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "exit": "right"
+  },
+  "T3-33s3_wind": {
+   "fig": "3-33s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "enter": "left"
+  },
+  "T3-33s3_flaps": {
+   "fig": "3-33s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %"
+  },
+  "T3-33s3_brake": {
+   "fig": "3-33s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi",
+   "exit": "right"
+  },
+  "T3-33s4_antiskid": {
+   "fig": "3-33s4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   },
+   "enter": "left"
+  },
+  "T3-33s4_rsc": {
+   "fig": "3-33s4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}"
+  },
+  "T3-33s4_dvto": {
+   "fig": "3-33s4",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "exit": "right"
+  },
+  "T3-34s1_TDEV": {
+   "fig": "3-34s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "un"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} °C dev"
+  },
+  "T3-34s3_TDEV": {
+   "fig": "3-34s3",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "un"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} °C dev"
+  },
+  "T3-34s2_GW": {
+   "fig": "3-34s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "un"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-34s4_GW": {
+   "fig": "3-34s4",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "un"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-34s5_dvto": {
+   "fig": "3-34s5",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "enter": "left"
+  },
+  "T3-34s5_drag": {
+   "fig": "3-34s5",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T3-34s5_flaps": {
+   "fig": "3-34s5",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %"
+  },
+  "T3-34s5_brake": {
+   "fig": "3-34s5",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi",
+   "exit": "right"
+  },
+  "T3-34s6_slope": {
+   "fig": "3-34s6",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-34s6_wind": {
+   "fig": "3-34s6",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "exit": "right"
+  },
+  "T3-34s7_antiskid": {
+   "fig": "3-34s7",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   },
+   "enter": "left"
+  },
+  "T3-34s7_rcr": {
+   "fig": "3-34s7",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T3-34s7_rsc": {
+   "fig": "3-34s7",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}",
+   "exit": "right"
+  },
+  "T3-35p165_slope": {
+   "fig": "3-35p165",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-35p165_wind": {
+   "fig": "3-35p165",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-35p165_dvto": {
+   "fig": "3-35p165",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "exit": "right"
+  },
+  "T3-35p166_brake": {
+   "fig": "3-35p166",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi",
+   "enter": "left"
+  },
+  "T3-35p166_rsc": {
+   "fig": "3-35p166",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}"
+  },
+  "T3-35p166_rcr": {
+   "fig": "3-35p166",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T3-35p166_drag": {
+   "fig": "3-35p166",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-36p168_slope": {
+   "fig": "3-36p168",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-36p168_wind": {
+   "fig": "3-36p168",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-36p168_drag": {
+   "fig": "3-36p168",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T3-36p168_dvto": {
+   "fig": "3-36p168",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "exit": "right"
+  },
+  "T3-37p170_slope": {
+   "fig": "3-37p170",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-37p170_rsc": {
+   "fig": "3-37p170",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}"
+  },
+  "T3-37p170_dvto": {
+   "fig": "3-37p170",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "exit": "right"
+  },
+  "T3-37p171_flaps": {
+   "fig": "3-37p171",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %",
+   "enter": "left"
+  },
+  "T3-37p171_wind": {
+   "fig": "3-37p171",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-37p171_drag": {
+   "fig": "3-37p171",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-37p172_height": {
+   "fig": "3-37p172",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "height",
+   "param": "{v} ft above lift-off",
+   "enter": "left"
+  },
+  "T3-37p172_wind": {
+   "fig": "3-37p172",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-37p172_drag": {
+   "fig": "3-37p172",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-38p175_slope": {
+   "fig": "3-38p175",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-38p175_wind": {
+   "fig": "3-38p175",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-38p175_dvto": {
+   "fig": "3-38p175",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed",
+   "exit": "right"
+  },
+  "T3-38p176_rsc": {
+   "fig": "3-38p176",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rsc",
+   "param": "RSC {v}",
+   "enter": "left"
+  },
+  "T3-38p176_drag": {
+   "fig": "3-38p176",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-38p177_height": {
+   "fig": "3-38p177",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "height",
+   "param": "{v} ft above lift-off",
+   "enter": "left"
+  },
+  "T3-38p177_wind": {
+   "fig": "3-38p177",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-38p177_drag": {
+   "fig": "3-38p177",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-39p179_slope": {
+   "fig": "3-39p179",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %",
+   "enter": "left"
+  },
+  "T3-39p179_dvto": {
+   "fig": "3-39p179",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvto",
+   "param": "+{v} kt take-off speed"
+  },
+  "T3-39p179_wind": {
+   "fig": "3-39p179",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-39p179_drag": {
+   "fig": "3-39p179",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-39p180_height": {
+   "fig": "3-39p180",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "height",
+   "param": "{v} ft above lift-off",
+   "enter": "left"
+  },
+  "T3-39p180_wind": {
+   "fig": "3-39p180",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T3-39p180_drag": {
+   "fig": "3-39p180",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-40As1_GW": {
+   "fig": "3-40As1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-40As1_KIAS": {
+   "fig": "3-40As1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "time"
+   },
+   "exit": "right",
+   "param": "{v} KIAS check speed"
+  },
+  "T3-40As2_wind": {
+   "fig": "3-40As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "enter": "left"
+  },
+  "T3-40As2_slope": {
+   "fig": "3-40As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %"
+  },
+  "T3-40As2_smoe": {
+   "fig": "3-40As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "smoe",
+   "param": "SMOE {v}"
+  },
+  "T3-40As2_drag": {
+   "fig": "3-40As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-40Bs1_GW": {
+   "fig": "3-40Bs1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-40Bs1_KIAS": {
+   "fig": "3-40Bs1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "time"
+   },
+   "exit": "right",
+   "param": "{v} KIAS check speed"
+  },
+  "T3-40Bs2_wind": {
+   "fig": "3-40Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt",
+   "enter": "left"
+  },
+  "T3-40Bs2_slope": {
+   "fig": "3-40Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %"
+  },
+  "T3-40Bs2_smoe": {
+   "fig": "3-40Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "smoe",
+   "param": "SMOE {v}"
+  },
+  "T3-40Bs2_drag": {
+   "fig": "3-40Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T3-44_GW": {
+   "fig": "3-44",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "cof"
+   },
+   "enter": "left",
+   "exit": "bottom",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-51_GW": {
+   "fig": "3-51",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "y",
+    "axis": "tof"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "cof"
+   },
+   "enter": "left",
+   "exit": "bottom",
+   "param": "{v} ×1000 lb"
+  },
+  "T3-55s1_COF": {
+   "fig": "3-55s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "COF {v}"
+  },
+  "T3-55s2": {
+   "fig": "3-55s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "drag {v}"
+  },
+  "T3-55s3": {
+   "fig": "3-55s3",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "wind {v} kt"
+  },
+  "T3-56s1_COF": {
+   "fig": "3-56s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "COF {v}"
+  },
+  "T3-56s2": {
+   "fig": "3-56s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "drag {v}"
+  },
+  "T3-56s3": {
+   "fig": "3-56s3",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "wind {v} kt"
+  },
+  "T3-58s1_COF": {
+   "fig": "3-58s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "COF {v}"
+  },
+  "T3-58s2_COF": {
+   "fig": "3-58s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "COF {v}"
+  },
+  "T3-58s3": {
+   "fig": "3-58s3",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "drag {v}"
+  },
+  "T3-58s4": {
+   "fig": "3-58s4",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "x"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "y"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "wind {v} kt"
+  },
+  "T4-7As1_GW": {
+   "fig": "4-7As1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "pa"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T4-7Bs1_GW": {
+   "fig": "4-7Bs1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "pa"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T4-7As2_tdev": {
+   "fig": "4-7As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tdev",
+   "param": "{v} °C dev",
+   "enter": "left"
+  },
+  "T4-7As2_tit": {
+   "fig": "4-7As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tit",
+   "param": "TIT {v} °C"
+  },
+  "T4-7As2_eng": {
+   "fig": "4-7As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "eng",
+   "param": "{v} % engines"
+  },
+  "T4-7As2_drag": {
+   "fig": "4-7As2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T4-7Bs2_tdev": {
+   "fig": "4-7Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tdev",
+   "param": "{v} °C dev",
+   "enter": "left"
+  },
+  "T4-7Bs2_tit": {
+   "fig": "4-7Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tit",
+   "param": "TIT {v} °C"
+  },
+  "T4-7Bs2_eng": {
+   "fig": "4-7Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "eng",
+   "param": "{v} % engines"
+  },
+  "T4-7Bs2_drag": {
+   "fig": "4-7Bs2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}",
+   "exit": "right"
+  },
+  "T4-15As1_GW": {
+   "fig": "4-15As1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "pa"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T4-15Bs1_GW": {
+   "fig": "4-15Bs1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "pa"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "{v} ×1000 lb"
+  },
+  "T5-144_TDEV": {
+   "fig": "5-144",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "tdev",
+   "param": "{v} °C dev",
+   "enter": "bottom"
+  },
+  "T5-144_DRAG": {
+   "fig": "5-144",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "v",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T5-144_3ENG": {
+   "fig": "5-144",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "pa"
+   },
+   "exit": "left",
+   "param": "3 engines, {v} %"
+  },
+  "T5-144_2ENG": {
+   "fig": "5-144",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "pa"
+   },
+   "exit": "left",
+   "param": "2 engines, {v} %"
+  },
+  "T9-3s1": {
+   "fig": "9-3s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "0 % flaps",
+    "50": "50 % flaps",
+    "100": "100 % flaps",
+    "101": "100 % (max effort)"
+   }
+  },
+  "T9-3s2": {
+   "fig": "9-3s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "0 % flaps",
+    "50": "50 % flaps",
+    "100": "100 % flaps",
+    "101": "100 % (max effort)"
+   }
+  },
+  "T9-4s1": {
+   "fig": "9-4s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "0 % flaps",
+    "50": "50 % flaps",
+    "100": "100 % flaps",
+    "101": "100 % (max effort)"
+   }
+  },
+  "T9-4s2": {
+   "fig": "9-4s2",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "0 % flaps",
+    "50": "50 % flaps",
+    "100": "100 % flaps",
+    "101": "100 % (max effort)"
+   }
+  },
+  "T9-5s1_PA": {
+   "fig": "9-5s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T9-6s1_PA": {
+   "fig": "9-6s1",
+   "panel": "main",
+   "kind": "family",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "d"
+   },
+   "enter": "bottom",
+   "exit": "right",
+   "param": "PA {v1000} ft"
+  },
+  "T9-5s2_tdev": {
+   "fig": "9-5s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tdev",
+   "param": "{v} °C dev",
+   "enter": "left"
+  },
+  "T9-5s2_drag": {
+   "fig": "9-5s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T9-5s2_brake": {
+   "fig": "9-5s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi"
+  },
+  "T9-5s2_antiskid": {
+   "fig": "9-5s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   }
+  },
+  "T9-5s2_dvtd": {
+   "fig": "9-5s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvtd",
+   "param": "+{v} kt touchdown speed",
+   "exit": "right"
+  },
+  "T9-5s3_engines": {
+   "fig": "9-5s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "engines",
+   "paramMap": {
+    "0": "4 reverse",
+    "1": "2 rev / 2 ground idle",
+    "2": "4 ground idle"
+   },
+   "enter": "left"
+  },
+  "T9-5s3_rcr": {
+   "fig": "9-5s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T9-5s3_slope": {
+   "fig": "9-5s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %"
+  },
+  "T9-5s3_wind": {
+   "fig": "9-5s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T9-5s3_flaps": {
+   "fig": "9-5s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %",
+   "exit": "right"
+  },
+  "T9-6s2_tdev": {
+   "fig": "9-6s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "tdev",
+   "param": "{v} °C dev",
+   "enter": "left"
+  },
+  "T9-6s2_drag": {
+   "fig": "9-6s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "drag",
+   "param": "drag {v}"
+  },
+  "T9-6s2_brake": {
+   "fig": "9-6s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "brake",
+   "param": "brakes {v} psi"
+  },
+  "T9-6s2_antiskid": {
+   "fig": "9-6s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "antiskid",
+   "paramMap": {
+    "0": "anti-skid on",
+    "1": "anti-skid off"
+   }
+  },
+  "T9-6s2_dvtd": {
+   "fig": "9-6s2",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "dvtd",
+   "param": "+{v} kt touchdown speed",
+   "exit": "right"
+  },
+  "T9-6s3_engines": {
+   "fig": "9-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "engines",
+   "paramMap": {
+    "0": "4 reverse",
+    "1": "2 rev / 2 ground idle",
+    "2": "4 ground idle"
+   },
+   "enter": "left"
+  },
+  "T9-6s3_rcr": {
+   "fig": "9-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "rcr",
+   "param": "RCR {v}"
+  },
+  "T9-6s3_slope": {
+   "fig": "9-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "slope",
+   "param": "slope {v} %"
+  },
+  "T9-6s3_wind": {
+   "fig": "9-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "wind",
+   "param": "wind {v} kt"
+  },
+  "T9-6s3_flaps": {
+   "fig": "9-6s3",
+   "panel": "main",
+   "kind": "guide",
+   "flow": "h",
+   "col": "flaps",
+   "param": "flaps {v} %",
+   "exit": "right"
+  },
+  "T3-14s1_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-14s1",
+   "kind": "family"
+  },
+  "T3-14s1_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-14s1",
+   "kind": "family"
+  },
+  "T3-14s2_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-14s2",
+   "kind": "family"
+  },
+  "T3-14s2_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-14s2",
+   "kind": "family"
+  },
+  "T3-15s1_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-15s1",
+   "kind": "family"
+  },
+  "T3-15s1_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-15s1",
+   "kind": "family"
+  },
+  "T3-15s2_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-15s2",
+   "kind": "family"
+  },
+  "T3-15s2_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-15s2",
+   "kind": "family"
+  },
+  "T3-16s1_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-16s1",
+   "kind": "family"
+  },
+  "T3-16s1_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-16s1",
+   "kind": "family"
+  },
+  "T3-16s2_PA": {
+   "panel": "main",
+   "in": {
+    "dir": "y",
+    "axis": "oat"
+   },
+   "out": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "enter": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-16s2",
+   "kind": "family"
+  },
+  "T3-16s2_GW": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "page"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "exit": "right",
+   "param": "{v} ×1000 lb",
+   "fig": "3-16s2",
+   "kind": "family"
+  },
+  "T3-17s1": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "TAKE-OFF",
+    "1": "OBSTACLE"
+   },
+   "fig": "3-17s1",
+   "kind": "family"
+  },
+  "T3-17s2": {
+   "panel": "main",
+   "in": {
+    "dir": "x",
+    "axis": "gw"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "paramMap": {
+    "0": "TAKE-OFF",
+    "1": "OBSTACLE"
+   },
+   "fig": "3-17s2",
+   "kind": "family"
+  },
+  "T3-18s1_noNWS": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-18s1",
+   "kind": "family"
+  },
+  "T3-18s1_NWS": {
+   "panel": "bot",
+   "in": {
+    "dir": "x",
+    "axis": "oat_bot"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_bot"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-18s1",
+   "kind": "family"
+  },
+  "T3-18s2_noNWS": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-18s2",
+   "kind": "family"
+  },
+  "T3-18s2_NWS": {
+   "panel": "bot",
+   "in": {
+    "dir": "x",
+    "axis": "oat_bot"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_bot"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-18s2",
+   "kind": "family"
+  },
+  "T3-19s1_1eng": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-19s1",
+   "kind": "family"
+  },
+  "T3-19s2_1eng": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-19s2",
+   "kind": "family"
+  },
+  "T3-20s1_1eng": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-20s1",
+   "kind": "family"
+  },
+  "T3-20s1_2eng": {
+   "panel": "bot",
+   "in": {
+    "dir": "x",
+    "axis": "oat_bot"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_bot"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-20s1",
+   "kind": "family"
+  },
+  "T3-20s2_1eng": {
+   "panel": "top",
+   "in": {
+    "dir": "x",
+    "axis": "oat_top"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_top"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-20s2",
+   "kind": "family"
+  },
+  "T3-20s2_2eng": {
+   "panel": "bot",
+   "in": {
+    "dir": "x",
+    "axis": "oat_bot"
+   },
+   "out": {
+    "dir": "y",
+    "axis": "kias_bot"
+   },
+   "enter": "bottom",
+   "exit": "left",
+   "param": "PA {v1000} ft",
+   "fig": "3-20s2",
+   "kind": "family"
+  }
+ }
 }
