@@ -12,3 +12,7 @@ __pycache__/
 *.pyc
 .DS_Store
 site-test/
+android/build/
+android/*.keystore
+android/keystore.properties
+*.apk
