@@ -165,7 +165,7 @@
   document.getElementById("btn-compute").addEventListener("click", () => {
     const ok = Object.keys(DEFAULTS).map(validateField).every(Boolean);
     if (!ok) { const b = form.querySelector(".field.bad"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); if (!confirm("Some inputs look wrong (marked in red). Compute anyway?")) return; }
-    compute(); show("card");
+    compute(); setView(false); show("card");
   });
 
   // ---------- navigation ----------
@@ -177,6 +177,15 @@
   }
   document.querySelectorAll("[data-page],[data-goto]").forEach((b) => b.addEventListener("click", () => show(b.dataset.page || b.dataset.goto)));
   document.getElementById("btn-print").addEventListener("click", () => window.print());
+  // simple card first; "Details" shows the full TOLD card
+  const pageCard = document.getElementById("page-card"), detailsBtn = document.getElementById("btn-details");
+  function setView(detailed) {
+    pageCard.classList.toggle("detailed", detailed);
+    detailsBtn.textContent = detailed ? "Simple card" : "Details";
+    detailsBtn.setAttribute("aria-pressed", detailed ? "true" : "false");
+  }
+  detailsBtn.addEventListener("click", () => { setView(!pageCard.classList.contains("detailed")); window.scrollTo(0, 0); });
+  setView(false);
 
   // ---------- formatting ----------
   function fmtInt(x) { return Math.round(x).toLocaleString("en-US"); }
@@ -333,6 +342,90 @@
 
     document.getElementById("card-front").innerHTML = front;
     document.getElementById("card-back").innerHTML = back;
+
+    // ---------- simple card (flight engineers' everyday card) ----------
+    // Same values and sources as the detailed card; tap any value for its chart.
+    const ln = (label, value, o) => {
+      o = o || {};
+      const src = o.src ? ` data-src="${[].concat(o.src).join(",")}"` : "";
+      const fig = o.fig ? ` data-fig="${esc(o.fig)}"` : "";
+      return `<div class="c sl${o.cls ? " " + o.cls : ""}"${src}${fig}><span class="lab">${label}</span><span class="val">${value == null || value === "" ? "&nbsp;" : value}</span>${o.unit ? `<span class="u">${o.unit}</span>` : ""}</div>`;
+    };
+    const box = (label, value, o) => cell(label, value, o);
+    const windTxt = `${pad3(inputs.C16)}`, windKt = `${inputs.C17}${+inputs.C18 > 0 ? " G" + inputs.C18 : ""}`;
+    const act = g("B409"), actSpd = engine.get("B392");
+    const tofTxt = show0(P[planned].tof, (x) => x.toFixed(2));
+    const sFront = `
+      <div class="sf-brand"><span>TOLD</span><b>C-130H</b></div>
+      <div class="sf-frame">
+        <div class="sf-title">TAKE-OFF AND LANDING DATA CARD</div>
+        <div class="sf-sec">CONDITIONS</div>
+        <div class="sf-cols">
+          <div>
+            ${ln("PA", isOff(pa) ? fInt(pa) : fmtInt(pa), { unit: "ft", src: "B11", fig: "Pressure altitude: elevation + altimeter (or override)" })}
+            ${ln("OAT", oat, { unit: "°C" })}
+            ${ln("RUNWAY HDG", pad3(inputs.C11))}
+            ${ln("LENGTH", fmtInt(inputs.C12), { unit: "ft" })}
+            ${ln("RCR/RSC", `${inputs.C14} / ${inputs.C15}`)}
+            ${ln("SLOPE", sign(+inputs.C13 || 0, 1), { unit: "%" })}
+          </div>
+          <div>
+            <div class="c sl wind"><span class="lab">WIND</span><span class="val">${windTxt}</span><span class="lab at">AT</span><span class="val">${windKt}</span><span class="u">KTS</span></div>
+            ${ln("OPER WT", fmtInt(inputs.C20))}
+            ${ln("FUEL WT", fmtInt(inputs.C21))}
+            ${ln("CARGO WT", +inputs.C22 ? fmtInt(inputs.C22) : "—")}
+            ${ln("GROSS WT", `<span class="${num("B18") > 155000 ? "warnv" : ""}">${fmtInt(num("B18"))}</span>`, { src: "B18", fig: "Operating + fuel + cargo" })}
+          </div>
+        </div>
+        <div class="sf-sec">COMPUTATIONS</div>
+        ${ln("TORQUE", `${fInt(P[planned].tq)} <span class="pct">${inputs.C27} · ${eng} %</span>`, { src: SRC[planned][0], fig: "Fig 3-6, planned take-off power (" + inputs.C27 + ")" })}
+        ${ln("TAKE-OFF FACTOR", tofTxt, { src: SRC[planned][2], fig: "Fig 3-8" })}
+        ${ln("CRITICAL FIELD LENGTH", fInt(cfl), { unit: "ft", src: "B210", fig: "Fig 3-33 / 3-34 (governing)" })}
+        ${ln("MIN FIELD LENGTH FOR<br>MAX EFFORT TAKE-OFF", fInt(g("B301")), { unit: "ft", src: "B301", fig: "Fig 3-35" })}
+        ${ln("GROUND RUN", fInt(g("B321")), { unit: "ft", src: "B321", fig: "Fig 3-37 (4 engines)" })}
+        ${ln("ACCELERATION CHECK TIME", isOff(act) ? fInt(act) : act.toFixed(1), { unit: "SEC", src: ["B409", "B392"], fig: "Fig 3-40" + (rosemount ? "B" : "A") })}
+        <div class="c sl from"><span class="lab">(FROM</span><span class="val small">brake release</span><span class="lab at">TO</span><span class="val">${actSpd === "" || actSpd == null ? "&nbsp;" : esc(actSpd)}</span><span class="u">KTS)</span></div>
+      </div>`;
+    const titled = (html, t) => html.replace('<div class="c"', `<div class="c" data-title="${esc(t)}"`);
+    const lsp = (base, add, src, fig, t) => titled(box("", lspd(base, add), { src, fig }), t);
+    const sBack = `
+      <div class="sf-brand"><span>TOLD</span><b>C-130H</b></div>
+      <div class="sf-frame">
+        <div class="sf-title">TAKE-OFF</div>
+        <div class="sf-g2">
+          ${box("TORQUE", fInt(P[planned].tq), { src: SRC[planned][0], fig: "Fig 3-6, planned take-off power (" + inputs.C27 + ")" })}
+          ${box("GROUND MINIMUM CONTROL SPEED", fSpd(spd(g("B153"), true)), { src: "B153", fig: "Fig 3-18 " + (inputs.C29 === "Yes" ? "with" : "without") + " nosewheel steering (rounded up)" })}
+        </div>
+        <div class="sf-sub">AIR MINIMUM CONTROL SPEED</div>
+        <div class="sf-g3">
+          ${box("IN GROUND EFFECT<br>1-ENGINE INOP", fSpd(spd(g("B156"), true)), { src: "B156", fig: "Fig 3-19 (rounded up)" })}
+          ${box("OUT OF GROUND EFFECT<br>1-ENGINE INOP", fSpd(spd(g("B159"), true)), { src: "B159", fig: "Fig 3-20 (rounded up)" })}
+          ${box("OUT OF GROUND EFFECT<br>2-ENGINES INOP", fSpd(spd(g("B162"), true)), { src: "B162", fig: "Fig 3-20 (rounded up)" })}
+        </div>
+        <div class="sf-g2">
+          ${box("REFUSAL", fSpd(spd(g("B249"))), { src: "B249", fig: "Fig 3-13" + (rosemount ? "B" : "A") + " (planned power)" })}
+          ${box("TAKE-OFF", fSpd(spd(addG(vto))), { src: ["B141", "B34"], fig: "Fig 3-15 + gust " + gustInc + " kt" })}
+          ${box("OBS CLEAR", fSpd(spd(addG(vobs))), { src: ["B146", "B34"], fig: "Fig 3-16 + gust " + gustInc + " kt" })}
+          ${box("3 ENG CLIMB", fSpd(spd(climb3)), { src: "B445", fig: "Fig 4-15" })}
+        </div>
+        <div class="sf-title">LANDING</div>
+        <div class="sf-sub">LANDING SPEEDS${lgw !== OFF && !isOff(lgw) ? ` <small>· GW ${fmtInt(lgw * 1000)} lb</small>` : ""}</div>
+        <div class="sf-tab">
+          <div class="c h"><span>FLAPS</span></div><div class="c h"><span>APPROACH</span></div><div class="c h"><span>THRESHOLD</span></div><div class="c h"><span>TOUCHDOWN</span></div>
+          <div class="c h"><span>100%</span></div>${lsp(g("B467"), 10, ["B467", "B34"], "Fig 9-3 threshold + 10 kt + gust", "APPROACH · 100 % FLAPS")}${lsp(g("B467"), 0, ["B467", "B34"], "Fig 9-3 + gust", "THRESHOLD · 100 % FLAPS")}${lsp(g("B470"), 0, ["B470", "B34"], "Fig 9-4 + gust", "TOUCHDOWN · 100 % FLAPS")}
+          <div class="c h"><span>50%</span></div>${lsp(g("B473"), 10, ["B473", "B34"], "Fig 9-3 threshold + 10 kt + gust", "APPROACH · 50 % FLAPS")}${lsp(g("B473"), 0, ["B473", "B34"], "Fig 9-3 + gust", "THRESHOLD · 50 % FLAPS")}${lsp(g("B476"), 0, ["B476", "B34"], "Fig 9-4 + gust", "TOUCHDOWN · 50 % FLAPS")}
+          <div class="c h"><span>0%</span></div>${lsp(g("B479"), 10, ["B479", "B34"], "Fig 9-3 threshold + 10 kt + gust", "APPROACH · 0 % FLAPS")}${lsp(g("B479"), 0, ["B479", "B34"], "Fig 9-3 + gust", "THRESHOLD · 0 % FLAPS")}${lsp(g("B482"), 0, ["B482", "B34"], "Fig 9-4 + gust", "TOUCHDOWN · 0 % FLAPS")}
+        </div>
+        <div class="sf-sub">DISTANCE/GROUND ROLL</div>
+        <div class="sf-rev">2 REV <span class="box">${rev === "2 REV / 2 GI" ? "X" : ""}</span>${rev === "4 GI" ? ` 4 GND IDLE <span class="box">X</span>` : ""} 4 REV <span class="box">${rev === "4 REV" ? "X" : ""}</span></div>
+        <div class="sf-tab">
+          <div class="c h"><span>FLAPS</span></div><div class="c h"><span>100%</span></div><div class="c h"><span>50%</span></div><div class="c h"><span>0%</span></div>
+          <div class="c h"><span>LDG DIST<br>(50 FT)</span></div>${titled(box("", fInt(g("B501")), { src: "B501", fig: "Fig 9-5 (50 ft), 100 % flaps" }), "LANDING DISTANCE (50 FT) · 100 % FLAPS")}${titled(box("", fInt(g("B533")), { src: "B533", fig: "Fig 9-5 (50 ft), 50 % flaps" }), "LANDING DISTANCE (50 FT) · 50 % FLAPS")}${titled(box("", fInt(g("B565")), { src: "B565", fig: "Fig 9-5 (50 ft), 0 % flaps" }), "LANDING DISTANCE (50 FT) · 0 % FLAPS")}
+          <div class="c h"><span>GROUND<br>ROLL</span></div>${titled(box("", fInt(g("B517")), { src: "B517", fig: "Fig 9-6, 100 % flaps" }), "GROUND ROLL · 100 % FLAPS")}${titled(box("", fInt(g("B549")), { src: "B549", fig: "Fig 9-6, 50 % flaps" }), "GROUND ROLL · 50 % FLAPS")}${titled(box("", fInt(g("B581")), { src: "B581", fig: "Fig 9-6, 0 % flaps" }), "GROUND ROLL · 0 % FLAPS")}
+        </div>
+      </div>`;
+    document.getElementById("simple-front").innerHTML = sFront;
+    document.getElementById("simple-back").innerHTML = sBack;
 
     // ---------- banners + checks ----------
     const banners = [];
@@ -591,8 +684,9 @@
 
   function openTrace(el) {
     const src = (el.dataset.src || "").split(",").filter(Boolean);
-    const title = el.querySelector(".lab").innerHTML;
-    const value = el.querySelector(".val").innerHTML;
+    const title = el.dataset.title || (el.querySelector(".lab") && el.querySelector(".lab").innerHTML) || el.dataset.fig || "";
+    const vals = el.querySelectorAll(".val");
+    const value = vals.length ? vals[0].innerHTML : "";
     let body = "";
     if (src.length) {
       const deps = engine.trace(src);

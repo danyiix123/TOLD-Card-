@@ -35,10 +35,13 @@
   <div id="banners"></div>
   <div class="card-tools">
     <button type="button" class="ghost" data-goto="inputs">‹ Edit inputs</button>
+    <button type="button" class="primary" id="btn-details" aria-pressed="false">Details</button>
     <button type="button" class="ghost" id="btn-print">Print card</button>
   </div>
-  <section id="card-front" class="told" aria-label="TOLD card front side"></section>
-  <section id="card-back" class="told" aria-label="TOLD card back side"></section>
+  <section id="simple-front" class="told sf" aria-label="TOLD card (simple) conditions and computations"></section>
+  <section id="simple-back" class="told sf" aria-label="TOLD card (simple) take-off and landing"></section>
+  <section id="card-front" class="told full" aria-label="TOLD card front side"></section>
+  <section id="card-back" class="told full" aria-label="TOLD card back side"></section>
   <section id="checks" class="checks" aria-label="Go / no-go checks"></section>
   <p class="disclaimer">Planning aid only — computed from CSTO XX1C-130H-1-1 charts as digitized in C-130H_TOLD_Database.xlsx. Cross-check against the flight manual before operational use. Tap any value on the card to see how it was computed.</p>
 </main>

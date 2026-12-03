@@ -202,3 +202,48 @@ button.ghost { background: var(--panel); color: var(--accent); border: 1px solid
   .told { break-inside: avoid; margin: 0 auto; max-width: 7.6in; }
   #card-front { break-after: page; }
 }
+
+/* ===== simple card (flight engineers' everyday card) / Details toggle ===== */
+#page-card .told.full { display: none; }
+#page-card.detailed .told.full { display: block; }
+#page-card.detailed .told.sf { display: none; }
+#btn-details { margin-left: auto; }
+.told.sf { padding: 12px 14px 16px; border-radius: 14px; }
+.sf-brand { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 8px; }
+.sf-brand span { font-weight: 900; font-style: italic; letter-spacing: .02em; font-size: 22px; color: var(--accent); }
+.sf-brand b { font-size: 22px; color: var(--accent); }
+.sf-frame { border: 2px solid var(--card-line); }
+.sf-title { text-align: center; font-weight: 800; font-size: 18px; padding: 8px 4px; border-bottom: 1.5px solid var(--card-line); }
+.sf-frame .sf-title + .sf-g2, .sf-frame .sf-sec + .sf-cols { border-top: 0; }
+.sf-sec { text-align: center; font-weight: 700; font-size: 15px; padding: 6px; border-bottom: 1.5px solid var(--card-line); }
+.sf-sub { text-align: center; font-size: 12px; font-weight: 600; padding: 6px; border-bottom: 1.5px solid var(--card-line); color: var(--card-lab); }
+.sf-cols { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--card-line); }
+.sf-cols > div + div { border-left: 1.5px solid var(--card-line); }
+.told.sf .c.sl { display: flex; align-items: flex-end; gap: 6px; min-height: 0; padding: 7px 10px 5px; background: none; flex-direction: row; }
+.told.sf .c.sl .lab { flex: 0 0 auto; font-size: 11px; padding-bottom: 3px; }
+.told.sf .c.sl .val { flex: 1 1 auto; text-align: center; border-bottom: 1px solid var(--card-line); font-size: 21px; font-weight: 700; line-height: 1.15; padding: 0 4px; margin: 0; min-width: 0; }
+.told.sf .c.sl .val.small { font-size: 13px; font-weight: 600; padding-bottom: 3px; }
+.told.sf .c.sl .lab.at { padding-left: 4px; }
+.told.sf .c.sl .u { flex: 0 0 auto; font-size: 11px; padding-bottom: 3px; color: var(--card-lab); }
+.told.sf .c.sl .pct { font-size: 11px; font-weight: 600; color: var(--card-lab); }
+.told.sf .c.sl[data-src] { cursor: pointer; }
+.told.sf .c.sl[data-src]:hover .val { background: var(--card-planned); }
+.sf-g2, .sf-g3, .sf-tab { display: grid; gap: 1.5px; background: var(--card-line); border-bottom: 1.5px solid var(--card-line); }
+.sf-g2 { grid-template-columns: 1fr 1fr; }
+.sf-g3 { grid-template-columns: 1fr 1fr 1fr; }
+.sf-tab { grid-template-columns: .8fr 1fr 1fr 1fr; }
+.told.sf .sf-g2 .c, .told.sf .sf-g3 .c, .told.sf .sf-tab .c { min-height: 58px; }
+.told.sf .sf-g3 .c .lab { text-align: center; }
+.told.sf .sf-g2 .c .val, .told.sf .sf-g3 .c .val, .told.sf .sf-tab .c .val { font-size: 24px; font-weight: 700; text-align: center; margin: auto 0; }
+.told.sf .sf-tab .c.h { min-height: 0; justify-content: center; align-items: center; text-align: center; font-size: 12px; font-weight: 600; background: var(--card-bg); padding: 6px 4px; }
+.sf-rev { text-align: center; font-size: 13px; font-weight: 600; padding: 8px; border-bottom: 1.5px solid var(--card-line); background: var(--card-bg); }
+.sf-rev .box { display: inline-block; width: 15px; height: 15px; border: 1.5px solid var(--card-line); vertical-align: -3px; margin: 0 18px 0 4px; text-align: center; line-height: 13px; font-size: 12px; font-weight: 800; }
+@media (max-width: 420px) {
+  .told.sf .c.sl .val { font-size: 18px; }
+  .told.sf .sf-g2 .c .val, .told.sf .sf-g3 .c .val, .told.sf .sf-tab .c .val { font-size: 20px; }
+  .sf-cols { grid-template-columns: 1fr; }
+  .sf-cols > div + div { border-left: 0; border-top: 1.5px solid var(--card-line); }
+}
+@media print {
+  #page-card:not(.detailed) #simple-front { break-after: page; }
+}
